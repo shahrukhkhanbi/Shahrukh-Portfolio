@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shahrukh Khan — Fabric Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep:    #050911;
+    --bg-card:    #0c1220;
+    --bg-glass:   rgba(12, 18, 32, 0.85);
+    --cyan:       #00d4ff;
+    --cyan-dim:   rgba(0, 212, 255, 0.12);
+    --cyan-glow:  rgba(0, 212, 255, 0.35);
+    --orange:     #ff6b35;
+    --orange-dim: rgba(255, 107, 53, 0.12);
+    --green:      #00e5a0;
+    --text-hi:    #eaf0fc;
+    --text-mid:   #8899bb;
+    --text-lo:    #3a4a68;
+    --border:     rgba(0, 212, 255, 0.15);
+    --font-head:  'Syne', sans-serif;
+    --font-body:  'DM Sans', sans-serif;
+    --font-mono:  'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text-hi);
+    font-family: var(--font-body);
+    font-weight: 300;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ─── CANVAS BACKGROUND ─── */
+  #bg-canvas {
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 5vw;
+    background: rgba(5, 9, 17, 0.72);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 0 5vw;
+    padding-top: 80px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--cyan);
+    background: var(--cyan-dim);
+    border: 1px solid var(--border);
+    border-radius: 2rem;
+    padding: 0.35rem 0.9rem;
+    margin-bottom: 1.8rem;
+    letter-spacing: 0.08em;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; box-shadow: 0 0 0 0 var(--cyan-glow); }
+    50% { opacity: 0.6; box-shadow: 0 0 0 6px transparent; }
+  }
+  .hero-name {
+    font-family: var(--font-head);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-name span { color: var(--cyan); }
+  .hero-title {
+    font-family: var(--font-head);
+    font-size: clamp(1rem, 2.5vw, 1.55rem);
+    font-weight: 400;
+    color: var(--text-mid);
+    margin-top: 0.8rem;
+    letter-spacing: 0.01em;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+  .hero-title strong { color: var(--orange); font-weight: 600; }
+  .hero-summary {
+    max-width: 640px;
+    font-size: 1rem;
+    color: var(--text-mid);
+    margin-top: 1.6rem;
+    line-height: 1.75;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; margin-top: 2.4rem;
+    animation: fadeUp 0.8s 0.45s ease both;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.6rem;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    transition: all 0.25s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--cyan);
+    color: var(--bg-deep);
+    font-weight: 500;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 28px var(--cyan-glow);
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover {
+    background: var(--cyan-dim);
+    transform: translateY(-2px);
+  }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    animation: fadeUp 0.8s 0.55s ease both;
+    flex-wrap: wrap;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 0.2rem; }
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--cyan);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION WRAPPER ─── */
+  section {
+    position: relative; z-index: 1;
+    padding: 6rem 5vw;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--cyan);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .divider-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .skill-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+    display: flex; align-items: center; gap: 1rem;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .skill-card:hover {
+    border-color: var(--cyan);
+    background: var(--cyan-dim);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,212,255,0.1);
+  }
+  .skill-icon {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: var(--cyan-dim);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+  }
+  .skill-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-hi);
+  }
+
+  /* ─── EXPERIENCE TIMELINE ─── */
+  .timeline { position: relative; padding-left: 2px; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--cyan), var(--orange), transparent);
+  }
+  .timeline-item {
+    position: relative;
+    padding-left: 2.5rem;
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-dot {
+    position: absolute;
+    left: -6px; top: 8px;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan-glow);
+    border: 2px solid var(--bg-deep);
+  }
+  .exp-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.8rem 2rem;
+    transition: border-color 0.3s;
+  }
+  .exp-card:hover { border-color: var(--cyan-dim); }
+  .exp-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 1rem;
+    flex-wrap: wrap; margin-bottom: 0.6rem;
+  }
+  .exp-role {
+    font-family: var(--font-head);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-hi);
+  }
+  .exp-period {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    color: var(--cyan);
+    background: var(--cyan-dim);
+    padding: 0.2rem 0.7rem;
+    border-radius: 2rem;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+  }
+  .exp-company {
+    font-size: 0.9rem;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.65;
+  }
+  .exp-bullets li::before {
+    content: '▹';
+    position: absolute; left: 0;
+    color: var(--cyan); font-size: 0.8rem;
+  }
+  .highlight { color: var(--cyan); font-weight: 500; }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--orange));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .project-card:hover { transform: translateY(-5px); border-color: var(--cyan); }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-icon {
+    font-size: 1.8rem;
+    width: 52px; height: 52px; border-radius: 10px;
+    background: var(--cyan-dim);
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+  }
+  .project-title {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-hi);
+    line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.86rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+  .project-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: auto;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    background: var(--orange-dim);
+    color: var(--orange);
+    border: 1px solid rgba(255,107,53,0.2);
+    letter-spacing: 0.04em;
+  }
+  .tag.cyan {
+    background: var(--cyan-dim);
+    color: var(--cyan);
+    border-color: var(--border);
+  }
+
+  /* ─── CERTIFICATIONS ─── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+  .cert-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.8rem;
+    display: flex; align-items: center; gap: 1.4rem;
+    transition: all 0.3s;
+  }
+  .cert-card:hover {
+    border-color: var(--green);
+    box-shadow: 0 0 24px rgba(0,229,160,0.08);
+    transform: translateY(-3px);
+  }
+  .cert-badge {
+    width: 56px; height: 56px; border-radius: 12px;
+    background: linear-gradient(135deg, #00e5a022, #00e5a011);
+    border: 1px solid rgba(0,229,160,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0;
+  }
+  .cert-code {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--green);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+  .cert-name {
+    font-family: var(--font-head);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-hi);
+    line-height: 1.3;
+  }
+
+  /* ─── TECH STACK SECTION ─── */
+  .stack-category { margin-bottom: 2.5rem; }
+  .stack-cat-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--orange);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .stack-cat-label::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, rgba(255,107,53,0.3), transparent);
+  }
+  .stack-pills {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+  }
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+    transition: all 0.25s;
+  }
+  .pill:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+    background: var(--cyan-dim);
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .contact-headline {
+    font-family: var(--font-head);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .contact-headline span { color: var(--cyan); }
+  .contact-sub {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    margin-top: 1rem;
+  }
+  .contact-links {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none;
+    padding: 1.1rem 1.4rem;
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.3s;
+  }
+  .contact-item:hover {
+    border-color: var(--cyan);
+    background: var(--cyan-dim);
+    transform: translateX(4px);
+  }
+  .contact-item-icon {
+    width: 36px; height: 36px;
+    background: var(--cyan-dim);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-item-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-lo);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .contact-item-value {
+    font-size: 0.9rem;
+    color: var(--text-hi);
+    font-weight: 500;
+    margin-top: 0.1rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 2rem 5vw;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-lo);
+    letter-spacing: 0.08em;
+  }
+  footer span { color: var(--cyan); }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 1.5rem; }
+    .nav-links { display: none; }
+  }
+
+  /* ─── GLOW ACCENT ─── */
+  .glow-accent {
+    position: fixed;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+    transition: transform 0.1s;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div class="glow-accent" id="glow"></div>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a class="nav-logo" href="#">SK // DATA ENGINEER</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#stack">Tech Stack</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-badge">⚡ Available for new opportunities · Riyadh, KSA</div>
+  <h1 class="hero-name">Shahrukh<br><span>Khan</span></h1>
+  <p class="hero-title">
+    Fabric Data Engineer · Lead Data Analyst · <strong>Cloud Architect</strong>
+  </p>
+  <p class="hero-summary">
+    5.5+ years delivering enterprise analytics across Azure, Microsoft Fabric, and Power BI.
+    Turning raw data pipelines into real-time intelligence that drives revenue, reduces cost, 
+    and empowers executive decisions.
+  </p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="mailto:Shahrukhkhanbi.da@gmail.com">✉ Get in Touch</a>
+    <a class="btn btn-outline" href="#experience">View Experience →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">5.5+</span>
+      <span class="stat-label">Years Experience</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">60%</span>
+      <span class="stat-label">Data Latency Reduced</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">17pp</span>
+      <span class="stat-label">Food Cost Reduced</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">50+</span>
+      <span class="stat-label">Reports Delivered</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CORE SKILLS ─── -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-tag">01</span>
+    <h2 class="section-title">Core Competencies</h2>
+    <div class="divider-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal"><div class="skill-icon">📊</div><span class="skill-name">Power BI & Advanced DAX</span></div>
+    <div class="skill-card reveal"><div class="skill-icon">🏭</div><span class="skill-name">Microsoft Fabric</span></div>
+    <div class="skill-card reveal"><div class="skill-icon">⚡</div><span class="skill-name">Azure Databricks & PySpark</span></div>
+    <div class="skill-card reveal"><div class="skill-icon">🔄</div><span class="skill-name">Azure Data Factory (ADF)</span></div>
+    <div class="skill-card reveal"><div class="skill-icon">🗄️</div><span class="skill-name">SQL, T-SQL & Stored Procedures</span></div>
+    <div class="skill-card reveal"><div class="skill-icon">🏛️</div><span class="skill-name">Delta Lake & Medallion Architecture</span></div>
+    <div class="skill-card reveal"><div class="skill-icon">💼</div><span class="skill-name">D365 Business Central / ERP</span></div>
+    <div class="skill-card reveal"><div class="skill-icon">📋</div><span class="skill-name">SSRS & SSIS</span></div>
+    <div class="skill-card reveal"><div class="skill-icon">🤖</div><span class="skill-name">Power Automate & Copilot Agents</span></div>
+    <div class="skill-card reveal"><div class="skill-icon">🔗</div><span class="skill-name">Salesforce & Oracle Fusion</span></div>
+    <div class="skill-card reveal"><div class="skill-icon">🌊</div><span class="skill-name">ETL/ELT Pipeline Design</span></div>
+    <div class="skill-card reveal"><div class="skill-icon">🔒</div><span class="skill-name">RBAC & Row-Level Security (RLS)</span></div>
+    <div class="skill-card reveal"><div class="skill-icon">📡</div><span class="skill-name">IoT Data Processing</span></div>
+    <div class="skill-card reveal"><div class="skill-icon">💰</div><span class="skill-name">Pricing & Margin Analytics</span></div>
+    <div class="skill-card reveal"><div class="skill-icon">📈</div><span class="skill-name">Financial & P&L Reporting</span></div>
+  </div>
+</section>
+
+<!-- ─── CERTIFICATIONS ─── -->
+<section id="certs">
+  <div class="section-header reveal">
+    <span class="section-tag">02</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="divider-line"></div>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-badge">🏅</div>
+      <div>
+        <div class="cert-code">DP-700</div>
+        <div class="cert-name">Microsoft Certified: Fabric Data Engineer Associate</div>
+      </div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-badge">🎖️</div>
+      <div>
+        <div class="cert-code">PL-900</div>
+        <div class="cert-name">Microsoft Certified: Power Platform Fundamentals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─── -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-tag">03</span>
+    <h2 class="section-title">Professional Experience</h2>
+    <div class="divider-line"></div>
+  </div>
+  <div class="timeline">
+
+    <!-- INC Solution -->
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <span class="exp-role">Fabric Data Engineer</span>
+          <span class="exp-period">June 2025 – Present</span>
+        </div>
+        <div class="exp-company">INC Solution Dubai · Riyadh, Saudi Arabia</div>
+        <ul class="exp-bullets">
+          <li>Led enterprise analytics delivery across <span class="highlight">Salesforce</span> and <span class="highlight">Microsoft Fabric</span>, enabling real-time KPI and financial performance tracking for leadership.</li>
+          <li>Created <span class="highlight">10+ Power BI reports</span> using Advanced DAX and custom visuals across multiple departments.</li>
+          <li>Designed cloud-based data warehouses on Azure and Microsoft Fabric using <span class="highlight">Medallion architecture</span> (Bronze/Silver/Gold).</li>
+          <li>Optimized ETL/ELT pipelines using PySpark and Fabric/Azure services; <span class="highlight">reduced data latency by 60%</span>.</li>
+          <li>Enforced RBAC and Row-Level Security across certified datasets, ensuring compliance and secure analytics.</li>
+          <li>Built Power Automate workflows and Copilot Agents; architected executive dashboards that <span class="highlight">reduced manual reporting by 50%+</span>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- HB Brands -->
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background: var(--orange); box-shadow: 0 0 12px rgba(255,107,53,0.5)"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <span class="exp-role">Senior Data Analyst</span>
+          <span class="exp-period">July 2023 – June 2025</span>
+        </div>
+        <div class="exp-company">HB Brands · Riyadh, Saudi Arabia</div>
+        <ul class="exp-bullets">
+          <li>Led pricing strategy and margin optimization analytics supporting commercial decisions across multiple brands.</li>
+          <li><span class="highlight">Reduced food cost from 45% → 28%</span> through pricing, category, and supplier insights (17pp improvement).</li>
+          <li>Designed Microsoft Fabric Lakehouse architecture for scalable analytics across <span class="highlight">100+ restaurant operations</span>.</li>
+          <li>Led end-to-end <span class="highlight">D365 Business Central</span> implementation covering data integration, master data alignment, and KPI design.</li>
+          <li>Processed <span class="highlight">IoT sensor data</span> from restaurant chillers, freezers, and heating machines for temperature and machine health monitoring.</li>
+          <li>Led <span class="highlight">ZATCA e-invoicing Phase 1 & 2</span> and Tamara payment gateway integration; managed a 4-member development team.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Infosys -->
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background: var(--green); box-shadow: 0 0 12px rgba(0,229,160,0.5)"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <span class="exp-role">Associate Consultant</span>
+          <span class="exp-period">Jan 2022 – July 2023</span>
+        </div>
+        <div class="exp-company">Infosys · Gurgaon, India</div>
+        <ul class="exp-bullets">
+          <li>Managed end-to-end ETL using <span class="highlight">SSIS and SQL</span> for BP Petroleum, ensuring data accuracy and pipeline reliability.</li>
+          <li>Developed <span class="highlight">50+ SSRS reports</span> tracking financial, HR, and operational metrics for the Landon team.</li>
+          <li>Implemented Row-Level Security (RLS) in Power BI; integrated Oracle Fusion, Salesforce, and Starburst for enterprise-wide analytics.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Adecco -->
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background: var(--text-lo);"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <span class="exp-role">Associate Analyst</span>
+          <span class="exp-period">May 2021 – Dec 2021</span>
+        </div>
+        <div class="exp-company">Adecco Group · Gurgaon, India</div>
+        <ul class="exp-bullets">
+          <li>Built Power BI dashboards for expense tracking, sales performance, and HR analytics.</li>
+          <li>Developed SQL scripts to preprocess large datasets; automated Excel-based reporting, reducing manual effort.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── PROJECTS ─── -->
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-tag">04</span>
+    <h2 class="section-title">Key Projects</h2>
+    <div class="divider-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-icon">🚀</div>
+      <div class="project-title">Enterprise Data Migration: D365 Business Central → Fabric Lakehouse</div>
+      <p class="project-desc">Designed full migration pipeline using Business Central Web Services API for incremental loading into Microsoft Fabric with Dataflows Gen2 and PySpark Notebooks. Automated via Fabric Data Pipelines ensuring real-time data availability.</p>
+      <div class="project-tags">
+        <span class="tag cyan">Microsoft Fabric</span>
+        <span class="tag cyan">PySpark</span>
+        <span class="tag">D365 BC</span>
+        <span class="tag">Dataflows Gen2</span>
+        <span class="tag cyan">ETL Pipeline</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🌡️</div>
+      <div class="project-title">IoT Machine Monitoring — Microsoft Fabric</div>
+      <p class="project-desc">Processed IoT sensor data from temperature-controlled restaurant equipment. Built monitoring dashboards for energy, compressor cycles, and anomalies. Designed predictive alert mechanisms to prevent equipment downtime.</p>
+      <div class="project-tags">
+        <span class="tag cyan">IoT</span>
+        <span class="tag cyan">Microsoft Fabric</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Anomaly Detection</span>
+        <span class="tag">Real-Time</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🧾</div>
+      <div class="project-title">ZATCA E-Invoicing Phase 1 & 2 Implementation</div>
+      <p class="project-desc">Led ZATCA integration with Novasoft ensuring full Saudi tax regulatory compliance. Managed a 4-developer team through task assignment, code reviews, and documentation across both phases.</p>
+      <div class="project-tags">
+        <span class="tag">ZATCA</span>
+        <span class="tag">Compliance</span>
+        <span class="tag">D365 BC</span>
+        <span class="tag">Team Lead</span>
+        <span class="tag cyan">KSA Regulation</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">💳</div>
+      <div class="project-title">Tamara Payment Gateway Integration</div>
+      <p class="project-desc">Integrated Tamara BNPL gateway with D365 Business Central ERP. Led end-to-end UAT testing and provided comprehensive training to finance and sales teams on the new payment workflow.</p>
+      <div class="project-tags">
+        <span class="tag cyan">API Integration</span>
+        <span class="tag">D365 BC</span>
+        <span class="tag">UAT</span>
+        <span class="tag">BNPL</span>
+        <span class="tag">Training</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── TECH STACK ─── -->
+<section id="stack">
+  <div class="section-header reveal">
+    <span class="section-tag">05</span>
+    <h2 class="section-title">Technical Stack</h2>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="stack-category reveal">
+    <div class="stack-cat-label">BI & Analytics</div>
+    <div class="stack-pills">
+      <span class="pill">Power BI</span>
+      <span class="pill">Advanced DAX</span>
+      <span class="pill">SSRS</span>
+      <span class="pill">Excel</span>
+      <span class="pill">Custom Visuals</span>
+    </div>
+  </div>
+
+  <div class="stack-category reveal">
+    <div class="stack-cat-label">Data Engineering</div>
+    <div class="stack-pills">
+      <span class="pill">Microsoft Fabric</span>
+      <span class="pill">Azure Databricks</span>
+      <span class="pill">Azure Data Factory</span>
+      <span class="pill">PySpark</span>
+      <span class="pill">Delta Lake</span>
+      <span class="pill">Medallion Architecture</span>
+    </div>
+  </div>
+
+  <div class="stack-category reveal">
+    <div class="stack-cat-label">Databases & SQL</div>
+    <div class="stack-pills">
+      <span class="pill">SQL Server</span>
+      <span class="pill">T-SQL</span>
+      <span class="pill">Stored Procedures</span>
+      <span class="pill">Views & Functions</span>
+      <span class="pill">Azure SQL</span>
+    </div>
+  </div>
+
+  <div class="stack-category reveal">
+    <div class="stack-cat-label">Cloud & Infrastructure</div>
+    <div class="stack-pills">
+      <span class="pill">Microsoft Azure</span>
+      <span class="pill">ADLS Gen2</span>
+      <span class="pill">Microsoft Fabric</span>
+      <span class="pill">Azure SQL</span>
+    </div>
+  </div>
+
+  <div class="stack-category reveal">
+    <div class="stack-cat-label">Enterprise ERP</div>
+    <div class="stack-pills">
+      <span class="pill">D365 Business Central</span>
+      <span class="pill">Salesforce</span>
+      <span class="pill">Oracle Fusion</span>
+      <span class="pill">CRM & ERP</span>
+    </div>
+  </div>
+
+  <div class="stack-category reveal">
+    <div class="stack-cat-label">Automation & Security</div>
+    <div class="stack-pills">
+      <span class="pill">Power Automate</span>
+      <span class="pill">Copilot Agents</span>
+      <span class="pill">Fabric Pipelines</span>
+      <span class="pill">SSIS</span>
+      <span class="pill">API Integration</span>
+      <span class="pill">RBAC</span>
+      <span class="pill">Row-Level Security</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <div class="reveal">
+      <h2 class="contact-headline">Let's build<br><span>something great</span><br>together.</h2>
+      <p class="contact-sub">Open to senior data engineering and analytics roles. Based in Riyadh, Saudi Arabia.</p>
+    </div>
+    <div class="contact-links reveal">
+      <a class="contact-item" href="mailto:Shahrukhkhanbi.da@gmail.com">
+        <div class="contact-item-icon">✉</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value">Shahrukhkhanbi.da@gmail.com</div>
+        </div>
+      </a>
+      <a class="contact-item" href="tel:+966511470476">
+        <div class="contact-item-icon">📱</div>
+        <div>
+          <div class="contact-item-label">Phone</div>
+          <div class="contact-item-value">+966 511 470 476</div>
+        </div>
+      </a>
+      <a class="contact-item" href="https://linkedin.com" target="_blank">
+        <div class="contact-item-icon">💼</div>
+        <div>
+          <div class="contact-item-label">LinkedIn</div>
+          <div class="contact-item-value">View LinkedIn Profile →</div>
+        </div>
+      </a>
+      <div class="contact-item" style="cursor:default">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-value">Riyadh, Saudi Arabia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  Built with precision · <span>Shahrukh Khan</span> · Fabric Data Engineer · 2026
+</footer>
+
+<!-- ─── SCRIPTS ─── -->
+<script>
+  /* ── Animated data-flow canvas ── */
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); init(); });
+
+  class Particle {
+    constructor() { this.reset(true); }
+    reset(initial = false) {
+      this.x = Math.random() * W;
+      this.y = initial ? Math.random() * H : H + 10;
+      this.speed = 0.3 + Math.random() * 0.6;
+      this.size  = 1 + Math.random() * 2;
+      this.opacity = 0.03 + Math.random() * 0.12;
+      this.type  = Math.random() > 0.6 ? 'h' : 'v';
+      this.len   = 20 + Math.random() * 80;
+      this.color = Math.random() > 0.6 ? '#00d4ff' : '#ff6b35';
+      this.drift = (Math.random() - 0.5) * 0.2;
+    }
+    update() {
+      if (this.type === 'v') this.y -= this.speed;
+      else this.x += this.speed;
+      if (this.y < -this.len || this.x > W + this.len) this.reset();
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.strokeStyle = this.color;
+      ctx.globalAlpha = this.opacity;
+      ctx.lineWidth   = this.size * 0.5;
+      if (this.type === 'v') {
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(this.x, this.y + this.len);
+      } else {
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(this.x + this.len, this.y);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  /* Dots at grid intersections */
+  class Dot {
+    constructor() {
+      this.gx = Math.floor(Math.random() * 30);
+      this.gy = Math.floor(Math.random() * 20);
+      this.pulse = Math.random() * Math.PI * 2;
+    }
+    draw() {
+      const x = (this.gx / 29) * W;
+      const y = (this.gy / 19) * H;
+      this.pulse += 0.02;
+      const a = 0.04 + Math.sin(this.pulse) * 0.04;
+      ctx.beginPath();
+      ctx.arc(x, y, 1.5, 0, Math.PI*2);
+      ctx.fillStyle = '#00d4ff';
+      ctx.globalAlpha = a;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function init() {
+    particles = [];
+    for (let i = 0; i < 60; i++) particles.push(new Particle());
+    for (let i = 0; i < 80; i++) particles.push(new Dot());
+  }
+  init();
+
+  (function loop() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update && p.update(); p.draw(); });
+    requestAnimationFrame(loop);
+  })();
+
+  /* ── Mouse glow ── */
+  const glow = document.getElementById('glow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = (e.clientX - 250) + 'px';
+    glow.style.top  = (e.clientY - 250) + 'px';
+  });
+
+  /* ── Scroll reveal ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        if (e.target.classList.contains('timeline-item')) {
+          e.target.classList.add('visible');
+        }
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+
+  /* ── Staggered skill cards ── */
+  const skillCards = document.querySelectorAll('.skill-card');
+  const skillObs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.1 });
+  skillCards.forEach(c => { c.classList.add('reveal'); skillObs.observe(c); });
+</script>
+</body>
+</html>

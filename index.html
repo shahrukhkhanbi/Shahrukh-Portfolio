@@ -1,589 +1,664 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
+<meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Shahrukh Khan — Fabric Data Engineer</title>
+<title>Shahrukh Khan — Data Engineer · Case Studies & Outcomes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg-deep:    #050911;
-    --bg-card:    #0c1220;
-    --bg-glass:   rgba(12, 18, 32, 0.85);
-    --cyan:       #00d4ff;
-    --cyan-dim:   rgba(0, 212, 255, 0.12);
-    --cyan-glow:  rgba(0, 212, 255, 0.35);
-    --orange:     #ff6b35;
-    --orange-dim: rgba(255, 107, 53, 0.12);
-    --green:      #00e5a0;
-    --text-hi:    #eaf0fc;
-    --text-mid:   #8899bb;
-    --text-lo:    #3a4a68;
-    --border:     rgba(0, 212, 255, 0.15);
-    --font-head:  'Syne', sans-serif;
-    --font-body:  'DM Sans', sans-serif;
-    --font-mono:  'JetBrains Mono', monospace;
-  }
+:root {
+  --bg:        #04080f;
+  --bg2:       #080e1a;
+  --bg3:       #0d1525;
+  --cyan:      #00d4ff;
+  --cyan2:     #00a8cc;
+  --cyanglow:  rgba(0,212,255,0.22);
+  --cyandim:   rgba(0,212,255,0.08);
+  --orange:    #ff6b35;
+  --orangedim: rgba(255,107,53,0.1);
+  --green:     #00e5a0;
+  --greendim:  rgba(0,229,160,0.1);
+  --amber:     #ffb830;
+  --amberdim:  rgba(255,184,48,0.1);
+  --hi:        #edf2fc;
+  --mid:       #7a90b8;
+  --lo:        #2e3d5c;
+  --border:    rgba(0,212,255,0.12);
+  --border2:   rgba(255,255,255,0.06);
+  --head:      'Bricolage Grotesque', sans-serif;
+  --serif:     'Instrument Serif', serif;
+  --mono:      'JetBrains Mono', monospace;
+}
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--hi);
+  font-family: var(--head);
+  font-weight: 300;
+  overflow-x: hidden;
+  line-height: 1.7;
+}
 
-  html { scroll-behavior: smooth; }
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; opacity: 0.6;
+}
 
-  body {
-    background: var(--bg-deep);
-    color: var(--text-hi);
-    font-family: var(--font-body);
-    font-weight: 300;
-    overflow-x: hidden;
-    line-height: 1.7;
-  }
+canvas#bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 
-  /* ─── CANVAS BACKGROUND ─── */
-  #bg-canvas {
-    position: fixed; inset: 0; z-index: 0;
-    pointer-events: none;
-  }
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 5vw;
+  background: rgba(4, 8, 15, 0.8);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--cyan);
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.nav-logo::before {
+  content: '';
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--cyan);
+  animation: blink 2.5s infinite;
+}
+@keyframes blink {
+  0%,90%,100% { opacity: 1; }
+  95% { opacity: 0; }
+}
+.nav-links { display: flex; gap: 2.2rem; list-style: none; }
+.nav-links a {
+  font-family: var(--mono); font-size: 0.72rem;
+  color: var(--mid); text-decoration: none;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--cyan); }
 
-  /* ─── NAV ─── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1.1rem 5vw;
-    background: rgba(5, 9, 17, 0.72);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--cyan);
-    letter-spacing: 0.1em;
-    text-decoration: none;
-  }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--text-mid);
-    text-decoration: none;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transition: color 0.25s;
-  }
-  .nav-links a:hover { color: var(--cyan); }
+/* ── HERO ── */
+.hero {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 80px 5vw 0;
+  gap: 4rem;
+}
+.hero-left { display: flex; flex-direction: column; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--mono); font-size: 0.7rem;
+  color: var(--cyan);
+  background: var(--cyandim);
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  padding: 0.3rem 0.9rem;
+  width: fit-content; margin-bottom: 1.6rem;
+  letter-spacing: 0.1em;
+  animation: up 0.9s ease both;
+}
+.hero-tag-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--cyan);
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%,100% { box-shadow: 0 0 0 0 var(--cyanglow); }
+  50% { box-shadow: 0 0 0 5px transparent; }
+}
+h1.hero-name {
+  font-family: var(--head);
+  font-size: clamp(3rem, 6vw, 6.5rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  animation: up 0.9s 0.1s ease both;
+}
+h1.hero-name em {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--cyan);
+  font-weight: 400;
+}
+.hero-role {
+  font-family: var(--mono); font-size: 0.82rem;
+  color: var(--mid); letter-spacing: 0.08em;
+  margin-top: 1.2rem;
+  animation: up 0.9s 0.2s ease both;
+}
+.hero-role strong { color: var(--orange); font-weight: 500; }
+.hero-pitch {
+  max-width: 520px;
+  font-size: 1.05rem; color: var(--mid);
+  margin-top: 1.4rem; line-height: 1.75;
+  animation: up 0.9s 0.3s ease both;
+}
+.hero-pitch b { color: var(--hi); font-weight: 600; }
+.hero-cta {
+  display: flex; gap: 0.8rem; margin-top: 2rem;
+  animation: up 0.9s 0.4s ease both; flex-wrap: wrap;
+}
 
-  /* ─── HERO ─── */
-  .hero {
-    position: relative; z-index: 1;
-    min-height: 100vh;
-    display: flex; flex-direction: column;
-    justify-content: center; align-items: flex-start;
-    padding: 0 5vw;
-    padding-top: 80px;
-  }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--cyan);
-    background: var(--cyan-dim);
-    border: 1px solid var(--border);
-    border-radius: 2rem;
-    padding: 0.35rem 0.9rem;
-    margin-bottom: 1.8rem;
-    letter-spacing: 0.08em;
-    animation: fadeUp 0.8s ease both;
-  }
-  .hero-badge::before {
-    content: '';
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--cyan);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0%,100% { opacity: 1; box-shadow: 0 0 0 0 var(--cyan-glow); }
-    50% { opacity: 0.6; box-shadow: 0 0 0 6px transparent; }
-  }
-  .hero-name {
-    font-family: var(--font-head);
-    font-size: clamp(3rem, 8vw, 7rem);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    animation: fadeUp 0.8s 0.15s ease both;
-  }
-  .hero-name span { color: var(--cyan); }
-  .hero-title {
-    font-family: var(--font-head);
-    font-size: clamp(1rem, 2.5vw, 1.55rem);
-    font-weight: 400;
-    color: var(--text-mid);
-    margin-top: 0.8rem;
-    letter-spacing: 0.01em;
-    animation: fadeUp 0.8s 0.25s ease both;
-  }
-  .hero-title strong { color: var(--orange); font-weight: 600; }
-  .hero-summary {
-    max-width: 640px;
-    font-size: 1rem;
-    color: var(--text-mid);
-    margin-top: 1.6rem;
-    line-height: 1.75;
-    animation: fadeUp 0.8s 0.35s ease both;
-  }
-  .hero-cta {
-    display: flex; gap: 1rem; margin-top: 2.4rem;
-    animation: fadeUp 0.8s 0.45s ease both;
-    flex-wrap: wrap;
-  }
-  .btn {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    padding: 0.75rem 1.6rem;
-    border-radius: 4px;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-decoration: none;
-    transition: all 0.25s;
-    cursor: pointer;
-    border: none;
-  }
-  .btn-primary {
-    background: var(--cyan);
-    color: var(--bg-deep);
-    font-weight: 500;
-  }
-  .btn-primary:hover {
-    box-shadow: 0 0 28px var(--cyan-glow);
-    transform: translateY(-2px);
-  }
-  .btn-outline {
-    background: transparent;
-    color: var(--cyan);
-    border: 1px solid var(--border);
-  }
-  .btn-outline:hover {
-    background: var(--cyan-dim);
-    transform: translateY(-2px);
-  }
-  .hero-stats {
-    display: flex; gap: 3rem; margin-top: 4rem;
-    animation: fadeUp 0.8s 0.55s ease both;
-    flex-wrap: wrap;
-  }
-  .stat-item { display: flex; flex-direction: column; gap: 0.2rem; }
-  .stat-num {
-    font-family: var(--font-head);
-    font-size: 2.2rem;
-    font-weight: 800;
-    color: var(--cyan);
-    line-height: 1;
-  }
-  .stat-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--text-mid);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 3px;
+  font-family: var(--mono); font-size: 0.75rem;
+  letter-spacing: 0.09em; text-decoration: none;
+  border: none; cursor: pointer;
+  transition: all 0.25s;
+}
+.btn-primary {
+  background: var(--cyan); color: var(--bg);
+  font-weight: 600;
+}
+.btn-primary:hover { box-shadow: 0 0 32px var(--cyanglow); transform: translateY(-2px); }
+.btn-ghost {
+  background: transparent; color: var(--cyan);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--cyandim); transform: translateY(-2px); }
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+/* ── HERO RIGHT: Impact Dashboard ── */
+.hero-dashboard {
+  animation: up 0.9s 0.35s ease both;
+  display: flex; flex-direction: column; gap: 0.8rem;
+}
+.dashboard-label {
+  font-family: var(--mono); font-size: 0.65rem;
+  color: var(--mid); letter-spacing: 0.15em;
+  text-transform: uppercase; margin-bottom: 0.4rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.dashboard-label::before {
+  content: '';
+  width: 12px; height: 1px; background: var(--cyan);
+}
+.kpi-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+.kpi-card {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 1.2rem 1.3rem;
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.kpi-card:hover { border-color: var(--border); transform: translateY(-2px); }
+.kpi-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+}
+.kpi-card.c::before { background: var(--cyan); }
+.kpi-card.o::before { background: var(--orange); }
+.kpi-card.g::before { background: var(--green); }
+.kpi-card.a::before { background: var(--amber); }
+.kpi-val {
+  font-family: var(--head); font-size: 2.4rem; font-weight: 800;
+  line-height: 1; letter-spacing: -0.04em;
+}
+.kpi-card.c .kpi-val { color: var(--cyan); }
+.kpi-card.o .kpi-val { color: var(--orange); }
+.kpi-card.g .kpi-val { color: var(--green); }
+.kpi-card.a .kpi-val { color: var(--amber); }
+.kpi-lbl {
+  font-family: var(--mono); font-size: 0.65rem;
+  color: var(--mid); letter-spacing: 0.08em;
+  text-transform: uppercase; margin-top: 0.4rem;
+}
+.kpi-sub {
+  font-size: 0.72rem; color: var(--lo);
+  margin-top: 0.2rem; font-family: var(--mono);
+}
+.kpi-spark {
+  position: absolute; bottom: 10px; right: 12px;
+  font-size: 0.65rem; letter-spacing: 0.05em;
+}
+.kpi-card.c .kpi-spark { color: var(--cyan); opacity: 0.4; }
+.kpi-card.o .kpi-spark { color: var(--orange); opacity: 0.4; }
+.kpi-card.g .kpi-spark { color: var(--green); opacity: 0.4; }
+.kpi-card.a .kpi-spark { color: var(--amber); opacity: 0.4; }
 
-  /* ─── SECTION WRAPPER ─── */
-  section {
-    position: relative; z-index: 1;
-    padding: 6rem 5vw;
-  }
-  .section-header {
-    display: flex; align-items: center; gap: 1rem;
-    margin-bottom: 3.5rem;
-  }
-  .section-tag {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--cyan);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-  .section-title {
-    font-family: var(--font-head);
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
-  .divider-line {
-    flex: 1; height: 1px;
-    background: linear-gradient(90deg, var(--border), transparent);
-  }
+.hero-tech-bar {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding: 1rem 1.2rem;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+}
+.tech-chip {
+  font-family: var(--mono); font-size: 0.65rem;
+  color: var(--mid); letter-spacing: 0.05em;
+  padding: 0.2rem 0.6rem;
+  background: var(--bg2);
+  border: 1px solid var(--lo);
+  border-radius: 2px;
+}
 
-  /* ─── SKILLS ─── */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1rem;
-  }
-  .skill-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1.2rem 1.4rem;
-    display: flex; align-items: center; gap: 1rem;
-    transition: all 0.3s;
-    cursor: default;
-  }
-  .skill-card:hover {
-    border-color: var(--cyan);
-    background: var(--cyan-dim);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 32px rgba(0,212,255,0.1);
-  }
-  .skill-icon {
-    width: 38px; height: 38px; border-radius: 8px;
-    background: var(--cyan-dim);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    font-size: 1.1rem;
-  }
-  .skill-name {
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: var(--text-hi);
-  }
+@keyframes up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 
-  /* ─── EXPERIENCE TIMELINE ─── */
-  .timeline { position: relative; padding-left: 2px; }
-  .timeline::before {
-    content: '';
-    position: absolute; left: 0; top: 8px; bottom: 0;
-    width: 1px;
-    background: linear-gradient(180deg, var(--cyan), var(--orange), transparent);
-  }
-  .timeline-item {
-    position: relative;
-    padding-left: 2.5rem;
-    margin-bottom: 3rem;
-    opacity: 0;
-    transform: translateX(-20px);
-    transition: opacity 0.6s, transform 0.6s;
-  }
-  .timeline-item.visible { opacity: 1; transform: translateX(0); }
-  .timeline-dot {
-    position: absolute;
-    left: -6px; top: 8px;
-    width: 13px; height: 13px;
-    border-radius: 50%;
-    background: var(--cyan);
-    box-shadow: 0 0 12px var(--cyan-glow);
-    border: 2px solid var(--bg-deep);
-  }
-  .exp-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1.8rem 2rem;
-    transition: border-color 0.3s;
-  }
-  .exp-card:hover { border-color: var(--cyan-dim); }
-  .exp-header {
-    display: flex; justify-content: space-between;
-    align-items: flex-start; gap: 1rem;
-    flex-wrap: wrap; margin-bottom: 0.6rem;
-  }
-  .exp-role {
-    font-family: var(--font-head);
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--text-hi);
-  }
-  .exp-period {
-    font-family: var(--font-mono);
-    font-size: 0.73rem;
-    color: var(--cyan);
-    background: var(--cyan-dim);
-    padding: 0.2rem 0.7rem;
-    border-radius: 2rem;
-    white-space: nowrap;
-    border: 1px solid var(--border);
-  }
-  .exp-company {
-    font-size: 0.9rem;
-    color: var(--orange);
-    font-weight: 500;
-    margin-bottom: 1rem;
-  }
-  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
-  .exp-bullets li {
-    font-size: 0.88rem;
-    color: var(--text-mid);
-    padding-left: 1.2rem;
-    position: relative;
-    line-height: 1.65;
-  }
-  .exp-bullets li::before {
-    content: '▹';
-    position: absolute; left: 0;
-    color: var(--cyan); font-size: 0.8rem;
-  }
-  .highlight { color: var(--cyan); font-weight: 500; }
+/* ── SECTION BASE ── */
+section { position: relative; z-index: 1; padding: 7rem 5vw; }
+.sec-eyebrow {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+.sec-num {
+  font-family: var(--mono); font-size: 0.65rem;
+  color: var(--cyan); letter-spacing: 0.15em;
+  opacity: 0.6;
+}
+.sec-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+.sec-title {
+  font-family: var(--head);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-bottom: 0.6rem;
+}
+.sec-title em {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--cyan);
+  font-weight: 400;
+}
+.sec-sub {
+  font-size: 0.95rem; color: var(--mid);
+  max-width: 560px; line-height: 1.75;
+  margin-bottom: 3.5rem;
+}
 
-  /* ─── PROJECTS ─── */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.5rem;
-  }
-  .project-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 2rem;
-    display: flex; flex-direction: column; gap: 1rem;
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-  .project-card::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--cyan), var(--orange));
-    transform: scaleX(0); transform-origin: left;
-    transition: transform 0.4s;
-  }
-  .project-card:hover { transform: translateY(-5px); border-color: var(--cyan); }
-  .project-card:hover::before { transform: scaleX(1); }
-  .project-icon {
-    font-size: 1.8rem;
-    width: 52px; height: 52px; border-radius: 10px;
-    background: var(--cyan-dim);
-    display: flex; align-items: center; justify-content: center;
-    border: 1px solid var(--border);
-  }
-  .project-title {
-    font-family: var(--font-head);
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text-hi);
-    line-height: 1.3;
-  }
-  .project-desc {
-    font-size: 0.86rem;
-    color: var(--text-mid);
-    line-height: 1.7;
-  }
-  .project-tags {
-    display: flex; flex-wrap: wrap; gap: 0.4rem;
-    margin-top: auto;
-  }
-  .tag {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    padding: 0.2rem 0.6rem;
-    border-radius: 3px;
-    background: var(--orange-dim);
-    color: var(--orange);
-    border: 1px solid rgba(255,107,53,0.2);
-    letter-spacing: 0.04em;
-  }
-  .tag.cyan {
-    background: var(--cyan-dim);
-    color: var(--cyan);
-    border-color: var(--border);
-  }
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+.reveal.on { opacity: 1; transform: translateY(0); }
+.reveal-l { opacity: 0; transform: translateX(-28px); transition: opacity 0.65s, transform 0.65s; }
+.reveal-l.on { opacity: 1; transform: translateX(0); }
 
-  /* ─── CERTIFICATIONS ─── */
-  .certs-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.2rem;
-  }
-  .cert-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1.8rem;
-    display: flex; align-items: center; gap: 1.4rem;
-    transition: all 0.3s;
-  }
-  .cert-card:hover {
-    border-color: var(--green);
-    box-shadow: 0 0 24px rgba(0,229,160,0.08);
-    transform: translateY(-3px);
-  }
-  .cert-badge {
-    width: 56px; height: 56px; border-radius: 12px;
-    background: linear-gradient(135deg, #00e5a022, #00e5a011);
-    border: 1px solid rgba(0,229,160,0.3);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem; flex-shrink: 0;
-  }
-  .cert-code {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--green);
-    letter-spacing: 0.1em;
-    margin-bottom: 0.3rem;
-  }
-  .cert-name {
-    font-family: var(--font-head);
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--text-hi);
-    line-height: 1.3;
-  }
+/* ══════════════════════════════════════
+   CASE STUDIES
+══════════════════════════════════════ */
+#cases { background: var(--bg); }
+.case-list { display: flex; flex-direction: column; gap: 2px; }
 
-  /* ─── TECH STACK SECTION ─── */
-  .stack-category { margin-bottom: 2.5rem; }
-  .stack-cat-label {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--orange);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-    display: flex; align-items: center; gap: 0.7rem;
-  }
-  .stack-cat-label::after {
-    content: '';
-    flex: 1; height: 1px;
-    background: linear-gradient(90deg, rgba(255,107,53,0.3), transparent);
-  }
-  .stack-pills {
-    display: flex; flex-wrap: wrap; gap: 0.6rem;
-  }
-  .pill {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    padding: 0.4rem 1rem;
-    border-radius: 4px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    color: var(--text-mid);
-    transition: all 0.25s;
-  }
-  .pill:hover {
-    color: var(--cyan);
-    border-color: var(--cyan);
-    background: var(--cyan-dim);
-  }
+.case-item {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.3s;
+  cursor: pointer;
+}
+.case-item:hover { border-color: var(--border); }
+.case-item.open { border-color: var(--cyan); }
 
-  /* ─── CONTACT ─── */
-  .contact-section {
-    background: var(--bg-card);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-  .contact-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-  }
-  .contact-headline {
-    font-family: var(--font-head);
-    font-size: clamp(1.8rem, 4vw, 3rem);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-  }
-  .contact-headline span { color: var(--cyan); }
-  .contact-sub {
-    font-size: 0.95rem;
-    color: var(--text-mid);
-    margin-top: 1rem;
-  }
-  .contact-links {
-    display: flex; flex-direction: column; gap: 1rem;
-  }
-  .contact-item {
-    display: flex; align-items: center; gap: 1rem;
-    text-decoration: none;
-    padding: 1.1rem 1.4rem;
-    background: var(--bg-deep);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    transition: all 0.3s;
-  }
-  .contact-item:hover {
-    border-color: var(--cyan);
-    background: var(--cyan-dim);
-    transform: translateX(4px);
-  }
-  .contact-item-icon {
-    width: 36px; height: 36px;
-    background: var(--cyan-dim);
-    border-radius: 6px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1rem; flex-shrink: 0;
-  }
-  .contact-item-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--text-lo);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-  .contact-item-value {
-    font-size: 0.9rem;
-    color: var(--text-hi);
-    font-weight: 500;
-    margin-top: 0.1rem;
-  }
+.case-header {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.6rem 2rem;
+  user-select: none;
+}
+.case-num-badge {
+  width: 2.4rem; height: 2.4rem;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.05em; flex-shrink: 0;
+}
+.case-title-block { display: flex; flex-direction: column; gap: 0.3rem; }
+.case-company {
+  font-family: var(--mono); font-size: 0.65rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  opacity: 0.5;
+}
+.case-name {
+  font-size: 1.05rem; font-weight: 700;
+  line-height: 1.3; color: var(--hi);
+}
+.case-result-pill {
+  font-family: var(--mono); font-size: 0.7rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 2rem;
+  white-space: nowrap;
+  border: 1px solid;
+  font-weight: 600;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.case-arrow {
+  font-size: 0.8rem; color: var(--mid);
+  transition: transform 0.3s; margin-left: 0.5rem;
+  flex-shrink: 0;
+}
+.case-item.open .case-arrow { transform: rotate(90deg); }
 
-  /* ─── FOOTER ─── */
-  footer {
-    position: relative; z-index: 1;
-    text-align: center;
-    padding: 2rem 5vw;
-    border-top: 1px solid var(--border);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-lo);
-    letter-spacing: 0.08em;
-  }
-  footer span { color: var(--cyan); }
+.case-body {
+  display: none;
+  padding: 0 2rem 2rem;
+  border-top: 1px solid var(--border2);
+}
+.case-item.open .case-body { display: block; }
 
-  /* ─── SCROLL REVEAL ─── */
-  .reveal {
-    opacity: 0; transform: translateY(30px);
-    transition: opacity 0.7s, transform 0.7s;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
+.case-flow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  margin-top: 1.5rem;
+  background: var(--border2);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.cf-block {
+  background: var(--bg3);
+  padding: 1.4rem 1.6rem;
+}
+.cf-label {
+  font-family: var(--mono); font-size: 0.62rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  margin-bottom: 0.7rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.cf-label-dot {
+  width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+}
+.cf-content {
+  font-size: 0.87rem; color: var(--mid); line-height: 1.7;
+}
+.cf-content strong { color: var(--hi); font-weight: 600; }
 
-  /* ─── RESPONSIVE ─── */
-  @media (max-width: 768px) {
-    .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
-    .hero-stats { gap: 1.5rem; }
-    .nav-links { display: none; }
-  }
+.case-metrics {
+  display: flex; flex-wrap: wrap; gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+.case-metric {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  border: 1px solid;
+  font-family: var(--mono); font-size: 0.72rem;
+}
+.case-metric-val { font-weight: 700; font-size: 0.9rem; }
 
-  /* ─── GLOW ACCENT ─── */
-  .glow-accent {
-    position: fixed;
-    width: 500px; height: 500px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
-    pointer-events: none; z-index: 0;
-    transition: transform 0.1s;
-  }
+/* ══════════════════════════════════════
+   EXPERIENCE (outcome framing)
+══════════════════════════════════════ */
+.exp-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+.exp-card {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 2rem 2.2rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: start;
+  transition: border-color 0.3s, transform 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.exp-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px;
+}
+.exp-card:hover { border-color: var(--border); transform: translateX(4px); }
+.exp-role-line {
+  display: flex; align-items: baseline; gap: 0.7rem;
+  flex-wrap: wrap; margin-bottom: 0.25rem;
+}
+.exp-role {
+  font-family: var(--head); font-size: 1.15rem; font-weight: 700;
+  color: var(--hi);
+}
+.exp-company {
+  font-family: var(--mono); font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+.exp-location {
+  font-family: var(--mono); font-size: 0.65rem;
+  color: var(--lo); letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+}
+.exp-period {
+  font-family: var(--mono); font-size: 0.7rem;
+  color: var(--cyan); letter-spacing: 0.06em;
+  background: var(--cyandim);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.2rem 0.7rem;
+  white-space: nowrap;
+  height: fit-content;
+}
+.exp-outcomes { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.exp-outcomes li {
+  display: flex; align-items: flex-start; gap: 0.7rem;
+  font-size: 0.87rem; color: var(--mid); line-height: 1.65;
+}
+.exp-outcomes li::before {
+  content: '→';
+  color: var(--cyan); font-size: 0.75rem;
+  flex-shrink: 0; margin-top: 0.2rem;
+}
+.exp-outcomes li .metric {
+  display: inline-block;
+  font-family: var(--mono); font-size: 0.75rem; font-weight: 600;
+  padding: 0 0.35rem;
+  border-radius: 3px;
+  margin: 0 0.1rem;
+}
+
+/* ══════════════════════════════════════
+   PROJECTS
+══════════════════════════════════════ */
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.2rem;
+}
+.proj-card {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 2rem;
+  display: flex; flex-direction: column; gap: 1.1rem;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.proj-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s;
+}
+.proj-card:hover { transform: translateY(-5px); border-color: var(--border); }
+.proj-card:hover::after { transform: scaleX(1); }
+.proj-ico {
+  width: 48px; height: 48px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; border: 1px solid var(--border2);
+}
+.proj-title { font-size: 1rem; font-weight: 700; color: var(--hi); line-height: 1.35; }
+.proj-impact-line {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-family: var(--mono); font-size: 0.7rem;
+  font-weight: 600; letter-spacing: 0.05em;
+}
+.proj-impact-line::before { content: '↑'; }
+.proj-desc { font-size: 0.85rem; color: var(--mid); line-height: 1.7; }
+.proj-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; }
+.tag {
+  font-family: var(--mono); font-size: 0.65rem;
+  padding: 0.18rem 0.55rem; border-radius: 2px;
+  letter-spacing: 0.04em; border: 1px solid;
+}
+.tag-c { background: var(--cyandim); color: var(--cyan); border-color: rgba(0,212,255,0.18); }
+.tag-o { background: var(--orangedim); color: var(--orange); border-color: rgba(255,107,53,0.18); }
+.tag-g { background: var(--greendim); color: var(--green); border-color: rgba(0,229,160,0.18); }
+.tag-a { background: var(--amberdim); color: var(--amber); border-color: rgba(255,184,48,0.18); }
+
+/* ══════════════════════════════════════
+   SKILLS / STACK
+══════════════════════════════════════ */
+.stack-section { background: var(--bg2); border-top: 1px solid var(--border2); border-bottom: 1px solid var(--border2); }
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.stack-group {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 1.4rem 1.6rem;
+}
+.stack-group-label {
+  font-family: var(--mono); font-size: 0.65rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border2);
+}
+.stack-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pill {
+  font-family: var(--mono); font-size: 0.72rem;
+  padding: 0.3rem 0.75rem; border-radius: 3px;
+  background: var(--bg2); border: 1px solid var(--lo);
+  color: var(--mid); transition: all 0.2s; letter-spacing: 0.03em;
+}
+.pill:hover { color: var(--cyan); border-color: var(--cyan); background: var(--cyandim); }
+
+/* ── CERTS ── */
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+.cert-card {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 1.6rem 1.8rem;
+  display: flex; align-items: center; gap: 1.3rem;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.cert-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--green);
+}
+.cert-card:hover { border-color: var(--green); transform: translateX(4px); }
+.cert-icon {
+  width: 52px; height: 52px; border-radius: 10px; flex-shrink: 0;
+  background: var(--greendim);
+  border: 1px solid rgba(0,229,160,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+}
+.cert-code {
+  font-family: var(--mono); font-size: 0.7rem;
+  color: var(--green); letter-spacing: 0.1em; margin-bottom: 0.3rem;
+}
+.cert-name { font-size: 0.92rem; font-weight: 700; color: var(--hi); line-height: 1.3; }
+
+/* ── CONTACT ── */
+.contact-section { background: var(--bg2); border-top: 1px solid var(--border2); }
+.contact-wrap {
+  display: grid; grid-template-columns: 1.2fr 1fr;
+  gap: 5rem; align-items: start;
+}
+.contact-hl {
+  font-family: var(--head);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.0; letter-spacing: -0.04em;
+}
+.contact-hl em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--cyan); }
+.contact-sub { font-size: 0.95rem; color: var(--mid); margin-top: 1rem; line-height: 1.75; max-width: 420px; }
+.contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+.contact-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.3rem;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 8px; text-decoration: none;
+  transition: all 0.3s;
+}
+.contact-item:hover { border-color: var(--cyan); background: var(--cyandim); transform: translateX(5px); }
+.contact-ico {
+  width: 34px; height: 34px; border-radius: 6px;
+  background: var(--cyandim); display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0;
+  font-size: 0.9rem;
+}
+.contact-lbl { font-family: var(--mono); font-size: 0.62rem; color: var(--lo); letter-spacing: 0.1em; text-transform: uppercase; }
+.contact-val { font-size: 0.88rem; color: var(--hi); font-weight: 500; margin-top: 0.1rem; }
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 1;
+  text-align: center; padding: 1.8rem 5vw;
+  border-top: 1px solid var(--border2);
+  font-family: var(--mono); font-size: 0.68rem;
+  color: var(--lo); letter-spacing: 0.1em;
+}
+footer span { color: var(--cyan); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding-top: 100px; }
+  .hero-dashboard { display: none; }
+  .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .case-flow { grid-template-columns: 1fr; }
+  .exp-card { grid-template-columns: 1fr; }
+}
+
+/* ── GLOW CURSOR ── */
+#glow {
+  position: fixed; z-index: 0; pointer-events: none;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,255,0.04) 0%, transparent 65%);
+  transition: left 0.08s, top 0.08s;
+}
 </style>
 </head>
 <body>
 
-<canvas id="bg-canvas"></canvas>
-<div class="glow-accent" id="glow"></div>
+<canvas id="bg"></canvas>
+<div id="glow"></div>
 
-<!-- ─── NAV ─── -->
+<!-- ── NAV ── -->
 <nav>
-  <a class="nav-logo" href="#">SK // DATA ENGINEER</a>
+  <a class="nav-logo" href="#">SK · FABRIC DATA ENGINEER</a>
   <ul class="nav-links">
-    <li><a href="#skills">Skills</a></li>
+    <li><a href="#cases">Case Studies</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#stack">Tech Stack</a></li>
@@ -591,85 +666,601 @@
   </ul>
 </nav>
 
-<!-- ─── HERO ─── -->
+<!-- ══════════ HERO ══════════ -->
 <section class="hero">
-  <div class="hero-badge">⚡ Available for new opportunities · Riyadh, KSA</div>
-  <h1 class="hero-name">Shahrukh<br><span>Khan</span></h1>
-  <p class="hero-title">
-    Fabric Data Engineer · Lead Data Analyst · <strong>Cloud Architect</strong>
-  </p>
-  <p class="hero-summary">
-    5.5+ years delivering enterprise analytics across Azure, Microsoft Fabric, and Power BI.
-    Turning raw data pipelines into real-time intelligence that drives revenue, reduces cost, 
-    and empowers executive decisions.
-  </p>
-  <div class="hero-cta">
-    <a class="btn btn-primary" href="mailto:Shahrukhkhanbi.da@gmail.com">✉ Get in Touch</a>
-    <a class="btn btn-outline" href="#experience">View Experience →</a>
+  <div class="hero-left">
+    <div class="hero-tag">
+      <span class="hero-tag-dot"></span>
+      Available for Senior Roles · Riyadh, KSA
+    </div>
+    <h1 class="hero-name">Shahrukh<br><em>Khan</em></h1>
+    <p class="hero-role">Fabric Data Engineer · Lead Data Analyst · <strong>Cloud Architect</strong></p>
+    <p class="hero-pitch">
+      I don't just build pipelines — I <b>solve business problems with data</b>.
+      5.5+ years turning messy enterprise data into real-time intelligence
+      that cuts cost, accelerates decisions, and drives measurable revenue impact.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="mailto:Shahrukhkhanbi.da@gmail.com">✉ Let's Talk</a>
+      <a class="btn btn-ghost" href="#cases">View Case Studies →</a>
+    </div>
   </div>
-  <div class="hero-stats">
-    <div class="stat-item">
-      <span class="stat-num">5.5+</span>
-      <span class="stat-label">Years Experience</span>
+
+  <div class="hero-dashboard">
+    <div class="dashboard-label">Impact delivered at a glance</div>
+    <div class="kpi-grid">
+      <div class="kpi-card c">
+        <div class="kpi-val" data-count="60" data-suffix="%">0%</div>
+        <div class="kpi-lbl">Data Latency Cut</div>
+        <div class="kpi-sub">ETL pipeline optimization</div>
+        <div class="kpi-spark">▼ latency</div>
+      </div>
+      <div class="kpi-card o">
+        <div class="kpi-val" data-count="17" data-suffix="pp">0pp</div>
+        <div class="kpi-lbl">Food Cost Reduced</div>
+        <div class="kpi-sub">45% → 28% margin recovery</div>
+        <div class="kpi-spark">▼ cost</div>
+      </div>
+      <div class="kpi-card g">
+        <div class="kpi-val" data-count="50" data-suffix="%+">0%+</div>
+        <div class="kpi-lbl">Manual Reporting Cut</div>
+        <div class="kpi-sub">Copilot + Power Automate</div>
+        <div class="kpi-spark">↑ efficiency</div>
+      </div>
+      <div class="kpi-card a">
+        <div class="kpi-val" data-count="50" data-suffix="+">0+</div>
+        <div class="kpi-lbl">Reports Delivered</div>
+        <div class="kpi-sub">Across enterprise clients</div>
+        <div class="kpi-spark">↑ coverage</div>
+      </div>
     </div>
-    <div class="stat-item">
-      <span class="stat-num">60%</span>
-      <span class="stat-label">Data Latency Reduced</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-num">17pp</span>
-      <span class="stat-label">Food Cost Reduced</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-num">50+</span>
-      <span class="stat-label">Reports Delivered</span>
+    <div class="hero-tech-bar">
+      <span class="tech-chip">Microsoft Fabric</span>
+      <span class="tech-chip">Azure Databricks</span>
+      <span class="tech-chip">PySpark</span>
+      <span class="tech-chip">Power BI</span>
+      <span class="tech-chip">Delta Lake</span>
+      <span class="tech-chip">ADF</span>
+      <span class="tech-chip">D365 BC</span>
+      <span class="tech-chip">RBAC · RLS</span>
     </div>
   </div>
 </section>
 
-<!-- ─── CORE SKILLS ─── -->
-<section id="skills">
-  <div class="section-header reveal">
-    <span class="section-tag">01</span>
-    <h2 class="section-title">Core Competencies</h2>
-    <div class="divider-line"></div>
+<!-- ══════════ CASE STUDIES ══════════ -->
+<section id="cases">
+  <div class="sec-eyebrow reveal">
+    <span class="sec-num">01</span>
+    <div class="sec-line"></div>
   </div>
-  <div class="skills-grid">
-    <div class="skill-card reveal"><div class="skill-icon">📊</div><span class="skill-name">Power BI & Advanced DAX</span></div>
-    <div class="skill-card reveal"><div class="skill-icon">🏭</div><span class="skill-name">Microsoft Fabric</span></div>
-    <div class="skill-card reveal"><div class="skill-icon">⚡</div><span class="skill-name">Azure Databricks & PySpark</span></div>
-    <div class="skill-card reveal"><div class="skill-icon">🔄</div><span class="skill-name">Azure Data Factory (ADF)</span></div>
-    <div class="skill-card reveal"><div class="skill-icon">🗄️</div><span class="skill-name">SQL, T-SQL & Stored Procedures</span></div>
-    <div class="skill-card reveal"><div class="skill-icon">🏛️</div><span class="skill-name">Delta Lake & Medallion Architecture</span></div>
-    <div class="skill-card reveal"><div class="skill-icon">💼</div><span class="skill-name">D365 Business Central / ERP</span></div>
-    <div class="skill-card reveal"><div class="skill-icon">📋</div><span class="skill-name">SSRS & SSIS</span></div>
-    <div class="skill-card reveal"><div class="skill-icon">🤖</div><span class="skill-name">Power Automate & Copilot Agents</span></div>
-    <div class="skill-card reveal"><div class="skill-icon">🔗</div><span class="skill-name">Salesforce & Oracle Fusion</span></div>
-    <div class="skill-card reveal"><div class="skill-icon">🌊</div><span class="skill-name">ETL/ELT Pipeline Design</span></div>
-    <div class="skill-card reveal"><div class="skill-icon">🔒</div><span class="skill-name">RBAC & Row-Level Security (RLS)</span></div>
-    <div class="skill-card reveal"><div class="skill-icon">📡</div><span class="skill-name">IoT Data Processing</span></div>
-    <div class="skill-card reveal"><div class="skill-icon">💰</div><span class="skill-name">Pricing & Margin Analytics</span></div>
-    <div class="skill-card reveal"><div class="skill-icon">📈</div><span class="skill-name">Financial & P&L Reporting</span></div>
+  <h2 class="sec-title reveal">Business <em>Case Studies</em></h2>
+  <p class="sec-sub reveal">
+    Real problems. Real solutions. Measurable outcomes.
+    Every engagement starts with a business question — here's how I answered them.
+  </p>
+
+  <div class="case-list reveal">
+
+    <!-- CASE 1 -->
+    <div class="case-item open" onclick="toggleCase(this)">
+      <div class="case-header">
+        <div class="case-num-badge" style="background:rgba(0,212,255,0.1);color:var(--cyan);border:1px solid rgba(0,212,255,0.2)">01</div>
+        <div class="case-title-block">
+          <span class="case-company">HB Brands · Restaurant Chain · Riyadh</span>
+          <span class="case-name">Recovering 17 Percentage Points of Lost Food Margin</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.8rem;flex-shrink:0">
+          <div class="case-result-pill" style="color:var(--green);border-color:rgba(0,229,160,0.25);background:var(--greendim)">
+            ↓ Food Cost 45% → 28%
+          </div>
+          <span class="case-arrow">▶</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-flow">
+          <div class="cf-block">
+            <div class="cf-label">
+              <span class="cf-label-dot" style="background:#ff6b35"></span>
+              <span style="color:var(--orange)">The Problem</span>
+            </div>
+            <div class="cf-content">
+              Food cost across 100+ restaurant locations was running at <strong>45%</strong> — nearly double the industry benchmark. Leadership had no visibility into <strong>which categories, suppliers, or outlets</strong> were driving waste and overspend. Pricing decisions were made on instinct rather than data.
+            </div>
+          </div>
+          <div class="cf-block">
+            <div class="cf-label">
+              <span class="cf-label-dot" style="background:#00d4ff"></span>
+              <span style="color:var(--cyan)">My Approach</span>
+            </div>
+            <div class="cf-content">
+              Built a <strong>Microsoft Fabric Lakehouse</strong> consolidating POS, procurement, and supplier data under Medallion architecture. Designed granular P&amp;L analytics with DAX measures for category-level margin, supplier cost variance, and outlet benchmarking. Created executive dashboards enabling real-time visibility into <strong>pricing, waste, and category performance</strong>.
+            </div>
+          </div>
+          <div class="cf-block">
+            <div class="cf-label">
+              <span class="cf-label-dot" style="background:#00e5a0"></span>
+              <span style="color:var(--green)">Outcome</span>
+            </div>
+            <div class="cf-content">
+              Food cost dropped from <strong>45% → 28%</strong> — a 17pp improvement — through data-driven renegotiation of supplier contracts, category rationalization, and targeted pricing changes. Delivered within 8 months of Fabric deployment.
+            </div>
+          </div>
+        </div>
+        <div class="case-metrics">
+          <div class="case-metric" style="color:var(--green);border-color:rgba(0,229,160,0.2);background:var(--greendim)">
+            <span class="case-metric-val">−17pp</span> Food Cost
+          </div>
+          <div class="case-metric" style="color:var(--cyan);border-color:var(--border);background:var(--cyandim)">
+            <span class="case-metric-val">100+</span> Locations Tracked
+          </div>
+          <div class="case-metric" style="color:var(--amber);border-color:rgba(255,184,48,0.2);background:var(--amberdim)">
+            <span class="case-metric-val">Real-Time</span> P&amp;L Visibility
+          </div>
+          <div class="case-metric" style="color:var(--orange);border-color:rgba(255,107,53,0.2);background:var(--orangedim)">
+            <span class="case-metric-val">Medallion</span> Lakehouse Architecture
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 2 -->
+    <div class="case-item" onclick="toggleCase(this)">
+      <div class="case-header">
+        <div class="case-num-badge" style="background:rgba(0,212,255,0.08);color:var(--cyan);border:1px solid rgba(0,212,255,0.15)">02</div>
+        <div class="case-title-block">
+          <span class="case-company">INC Solution · Enterprise Client · Riyadh</span>
+          <span class="case-name">Cutting Data Latency 60% with Real-Time ETL Redesign</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.8rem;flex-shrink:0">
+          <div class="case-result-pill" style="color:var(--cyan);border-color:var(--border);background:var(--cyandim)">
+            ↓ Latency by 60%
+          </div>
+          <span class="case-arrow">▶</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-flow">
+          <div class="cf-block">
+            <div class="cf-label">
+              <span class="cf-label-dot" style="background:#ff6b35"></span>
+              <span style="color:var(--orange)">The Problem</span>
+            </div>
+            <div class="cf-content">
+              Leadership KPI dashboards were running on <strong>stale data with 6–12 hour delays</strong> due to legacy batch pipelines. Financial performance tracking was backward-looking, causing executive decisions to lag behind actual operational reality. Pipeline failures were common and unmonitored.
+            </div>
+          </div>
+          <div class="cf-block">
+            <div class="cf-label">
+              <span class="cf-label-dot" style="background:#00d4ff"></span>
+              <span style="color:var(--cyan)">My Approach</span>
+            </div>
+            <div class="cf-content">
+              Redesigned the <strong>ETL/ELT architecture on Microsoft Fabric and Azure</strong> using PySpark Notebooks, Dataflows Gen2, and Fabric Pipelines for incremental loading. Moved from full-table batch loads to <strong>change-data-capture incremental patterns</strong>. Implemented RBAC and certified dataset governance for compliance.
+            </div>
+          </div>
+          <div class="cf-block">
+            <div class="cf-label">
+              <span class="cf-label-dot" style="background:#00e5a0"></span>
+              <span style="color:var(--green)">Outcome</span>
+            </div>
+            <div class="cf-content">
+              Data latency reduced by <strong>60%</strong>. Leadership dashboards now refresh near real-time. Automated Copilot Agents and Power Automate workflows reduced <strong>manual reporting effort by 50%+</strong>, freeing the analytics team for higher-value analysis.
+            </div>
+          </div>
+        </div>
+        <div class="case-metrics">
+          <div class="case-metric" style="color:var(--cyan);border-color:var(--border);background:var(--cyandim)">
+            <span class="case-metric-val">−60%</span> Data Latency
+          </div>
+          <div class="case-metric" style="color:var(--green);border-color:rgba(0,229,160,0.2);background:var(--greendim)">
+            <span class="case-metric-val">−50%+</span> Manual Reporting
+          </div>
+          <div class="case-metric" style="color:var(--amber);border-color:rgba(255,184,48,0.2);background:var(--amberdim)">
+            <span class="case-metric-val">10+</span> Power BI Reports
+          </div>
+          <div class="case-metric" style="color:var(--orange);border-color:rgba(255,107,53,0.2);background:var(--orangedim)">
+            <span class="case-metric-val">RBAC</span> Compliance Enforced
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 3 -->
+    <div class="case-item" onclick="toggleCase(this)">
+      <div class="case-header">
+        <div class="case-num-badge" style="background:rgba(0,212,255,0.08);color:var(--cyan);border:1px solid rgba(0,212,255,0.15)">03</div>
+        <div class="case-title-block">
+          <span class="case-company">HB Brands · IoT Operations · Riyadh</span>
+          <span class="case-name">Preventing Equipment Downtime with IoT Sensor Analytics</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.8rem;flex-shrink:0">
+          <div class="case-result-pill" style="color:var(--amber);border-color:rgba(255,184,48,0.25);background:var(--amberdim)">
+            Predictive Alerts Live
+          </div>
+          <span class="case-arrow">▶</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-flow">
+          <div class="cf-block">
+            <div class="cf-label">
+              <span class="cf-label-dot" style="background:#ff6b35"></span>
+              <span style="color:var(--orange)">The Problem</span>
+            </div>
+            <div class="cf-content">
+              Temperature-controlled equipment (chillers, freezers, heating machines) across restaurants had <strong>no monitoring infrastructure</strong>. Equipment failures went undetected until food spoilage occurred, causing compliance risk, health code violations, and direct financial loss. Teams were reactive, not proactive.
+            </div>
+          </div>
+          <div class="cf-block">
+            <div class="cf-label">
+              <span class="cf-label-dot" style="background:#00d4ff"></span>
+              <span style="color:var(--cyan)">My Approach</span>
+            </div>
+            <div class="cf-content">
+              Ingested <strong>IoT sensor streams</strong> into Microsoft Fabric Real-Time Analytics. Built anomaly detection logic on compressor cycles, temperature deviation thresholds, and energy consumption patterns using PySpark. Connected to Power BI for monitoring dashboards and <strong>Power Automate for instant alert dispatch</strong> to operations teams.
+            </div>
+          </div>
+          <div class="cf-block">
+            <div class="cf-label">
+              <span class="cf-label-dot" style="background:#00e5a0"></span>
+              <span style="color:var(--green)">Outcome</span>
+            </div>
+            <div class="cf-content">
+              Operations team shifted from reactive to <strong>predictive maintenance</strong>. Anomaly alerts now trigger before equipment failure. Energy inefficiencies identified across multiple locations. Compliance risk reduced through automated temperature log archival meeting <strong>health &amp; safety regulatory requirements</strong>.
+            </div>
+          </div>
+        </div>
+        <div class="case-metrics">
+          <div class="case-metric" style="color:var(--amber);border-color:rgba(255,184,48,0.2);background:var(--amberdim)">
+            <span class="case-metric-val">Real-Time</span> IoT Streaming
+          </div>
+          <div class="case-metric" style="color:var(--cyan);border-color:var(--border);background:var(--cyandim)">
+            <span class="case-metric-val">Predictive</span> Alerts
+          </div>
+          <div class="case-metric" style="color:var(--green);border-color:rgba(0,229,160,0.2);background:var(--greendim)">
+            <span class="case-metric-val">Compliance</span> Automated
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 4 -->
+    <div class="case-item" onclick="toggleCase(this)">
+      <div class="case-header">
+        <div class="case-num-badge" style="background:rgba(0,212,255,0.08);color:var(--cyan);border:1px solid rgba(0,212,255,0.15)">04</div>
+        <div class="case-title-block">
+          <span class="case-company">HB Brands · Regulatory · Saudi Arabia</span>
+          <span class="case-name">Delivering ZATCA E-Invoicing Compliance (Phase 1 &amp; 2)</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.8rem;flex-shrink:0">
+          <div class="case-result-pill" style="color:var(--orange);border-color:rgba(255,107,53,0.25);background:var(--orangedim)">
+            Full Regulatory Compliance
+          </div>
+          <span class="case-arrow">▶</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-flow">
+          <div class="cf-block">
+            <div class="cf-label">
+              <span class="cf-label-dot" style="background:#ff6b35"></span>
+              <span style="color:var(--orange)">The Problem</span>
+            </div>
+            <div class="cf-content">
+              The Saudi Tax Authority (ZATCA) mandated <strong>e-invoicing Phase 1 &amp; 2 compliance</strong> with strict technical and legal deadlines. The organization's D365 Business Central ERP had no native integration. Non-compliance risked fines and operational shutdown.
+            </div>
+          </div>
+          <div class="cf-block">
+            <div class="cf-label">
+              <span class="cf-label-dot" style="background:#00d4ff"></span>
+              <span style="color:var(--cyan)">My Approach</span>
+            </div>
+            <div class="cf-content">
+              Led end-to-end <strong>ZATCA integration with Novasoft on D365 BC</strong>. Managed a 4-developer team across task assignment, code reviews, and phased documentation. Coordinated <strong>UAT cycles</strong> with finance and tax stakeholders, ensuring cryptographic signing, QR code generation, and ZATCA API handshake requirements were fully met.
+            </div>
+          </div>
+          <div class="cf-block">
+            <div class="cf-label">
+              <span class="cf-label-dot" style="background:#00e5a0"></span>
+              <span style="color:var(--green)">Outcome</span>
+            </div>
+            <div class="cf-content">
+              Both Phase 1 (generation) and Phase 2 (integration) delivered <strong>on schedule and within budget</strong>. Organization achieved full ZATCA compliance before enforcement deadlines. Additionally led <strong>Tamara BNPL payment gateway integration</strong> — enabling new payment options for retail operations.
+            </div>
+          </div>
+        </div>
+        <div class="case-metrics">
+          <div class="case-metric" style="color:var(--orange);border-color:rgba(255,107,53,0.2);background:var(--orangedim)">
+            <span class="case-metric-val">Phase 1+2</span> Delivered
+          </div>
+          <div class="case-metric" style="color:var(--cyan);border-color:var(--border);background:var(--cyandim)">
+            <span class="case-metric-val">4-Dev</span> Team Led
+          </div>
+          <div class="case-metric" style="color:var(--green);border-color:rgba(0,229,160,0.2);background:var(--greendim)">
+            <span class="case-metric-val">On-Time</span> Compliance
+          </div>
+          <div class="case-metric" style="color:var(--amber);border-color:rgba(255,184,48,0.2);background:var(--amberdim)">
+            <span class="case-metric-val">Tamara</span> Gateway Integrated
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 5 -->
+    <div class="case-item" onclick="toggleCase(this)">
+      <div class="case-header">
+        <div class="case-num-badge" style="background:rgba(0,212,255,0.08);color:var(--cyan);border:1px solid rgba(0,212,255,0.15)">05</div>
+        <div class="case-title-block">
+          <span class="case-company">Infosys / BP Petroleum · Enterprise · India</span>
+          <span class="case-name">Building Enterprise Reporting for BP Petroleum (50+ Reports)</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.8rem;flex-shrink:0">
+          <div class="case-result-pill" style="color:var(--green);border-color:rgba(0,229,160,0.25);background:var(--greendim)">
+            50+ SSRS Reports Live
+          </div>
+          <span class="case-arrow">▶</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-flow">
+          <div class="cf-block">
+            <div class="cf-label">
+              <span class="cf-label-dot" style="background:#ff6b35"></span>
+              <span style="color:var(--orange)">The Problem</span>
+            </div>
+            <div class="cf-content">
+              BP's Landon team relied on <strong>fragmented, manual reporting</strong> across financial, HR, and operational data sourced from Oracle Fusion, Salesforce, and Starburst. No unified analytics layer existed. ETL pipelines were unreliable, causing inconsistent data across departments.
+            </div>
+          </div>
+          <div class="cf-block">
+            <div class="cf-label">
+              <span class="cf-label-dot" style="background:#00d4ff"></span>
+              <span style="color:var(--cyan)">My Approach</span>
+            </div>
+            <div class="cf-content">
+              Managed end-to-end <strong>SSIS ETL pipelines</strong> ensuring data accuracy and reliability from Oracle Fusion, Salesforce, and Starburst sources. Developed <strong>50+ SSRS reports</strong> with drill-down KPIs across finance, HR, and ops. Implemented Row-Level Security in Power BI for role-based data access across the enterprise.
+            </div>
+          </div>
+          <div class="cf-block">
+            <div class="cf-label">
+              <span class="cf-label-dot" style="background:#00e5a0"></span>
+              <span style="color:var(--green)">Outcome</span>
+            </div>
+            <div class="cf-content">
+              Delivered a <strong>unified analytics layer</strong> across BP's enterprise systems. 50+ SSRS reports replaced manual Excel-based processes. RLS enforcement ensured sensitive financial data was accessible only to authorized roles — meeting <strong>enterprise governance requirements</strong>.
+            </div>
+          </div>
+        </div>
+        <div class="case-metrics">
+          <div class="case-metric" style="color:var(--green);border-color:rgba(0,229,160,0.2);background:var(--greendim)">
+            <span class="case-metric-val">50+</span> SSRS Reports
+          </div>
+          <div class="case-metric" style="color:var(--cyan);border-color:var(--border);background:var(--cyandim)">
+            <span class="case-metric-val">3</span> Source Systems Unified
+          </div>
+          <div class="case-metric" style="color:var(--amber);border-color:rgba(255,184,48,0.2);background:var(--amberdim)">
+            <span class="case-metric-val">RLS</span> Governance
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
-<!-- ─── CERTIFICATIONS ─── -->
+<!-- ══════════ EXPERIENCE ══════════ -->
+<section id="experience">
+  <div class="sec-eyebrow reveal"><span class="sec-num">02</span><div class="sec-line"></div></div>
+  <h2 class="sec-title reveal">Professional <em>Experience</em></h2>
+  <p class="sec-sub reveal">Each role represents a step up in scope, complexity, and business impact.</p>
+
+  <div class="exp-grid">
+
+    <div class="exp-card reveal" style="--accent:var(--cyan)">
+      <div>
+        <div class="exp-role-line">
+          <span class="exp-role">Fabric Data Engineer</span>
+          <span class="exp-company" style="color:var(--cyan)">INC Solution Dubai</span>
+        </div>
+        <div class="exp-location">Riyadh, Saudi Arabia</div>
+        <ul class="exp-outcomes">
+          <li>Led enterprise analytics delivery across <strong>Salesforce + Microsoft Fabric</strong>, enabling real-time KPI &amp; financial tracking for C-suite leadership.</li>
+          <li>Reduced data latency by <span class="metric" style="background:var(--cyandim);color:var(--cyan)">60%</span> through redesigned ELT pipelines using PySpark and Fabric Data Pipelines.</li>
+          <li>Built <span class="metric" style="background:var(--cyandim);color:var(--cyan)">10+ Power BI reports</span> with Advanced DAX and custom visuals — certified and governed under RBAC/RLS.</li>
+          <li>Designed Medallion architecture (Bronze/Silver/Gold) on Azure + Fabric; reduced manual reporting effort by <span class="metric" style="background:var(--cyandim);color:var(--cyan)">50%+</span> via Copilot Agents and Power Automate.</li>
+        </ul>
+      </div>
+      <div class="exp-period">Jun 2025 – Present</div>
+    </div>
+
+    <div class="exp-card reveal" style="--accent:var(--orange)">
+      <div>
+        <div class="exp-role-line">
+          <span class="exp-role">Senior Data Analyst</span>
+          <span class="exp-company" style="color:var(--orange)">HB Brands</span>
+        </div>
+        <div class="exp-location">Riyadh, Saudi Arabia</div>
+        <ul class="exp-outcomes">
+          <li>Recovered <span class="metric" style="background:var(--orangedim);color:var(--orange)">17pp food margin</span> (45% → 28%) through pricing, category, and supplier analytics built on Microsoft Fabric.</li>
+          <li>Designed Fabric Lakehouse architecture supporting analytics across <span class="metric" style="background:var(--orangedim);color:var(--orange)">100+ restaurant operations</span>.</li>
+          <li>Led end-to-end <strong>D365 Business Central ERP</strong> implementation — data integration, master data, KPI design, and team training.</li>
+          <li>Built IoT monitoring platform for chiller/freezer health; implemented ZATCA Phase 1 &amp; 2 compliance and Tamara gateway integration as team lead.</li>
+        </ul>
+      </div>
+      <div class="exp-period">Jul 2023 – Jun 2025</div>
+    </div>
+
+    <div class="exp-card reveal" style="--accent:var(--green)">
+      <div>
+        <div class="exp-role-line">
+          <span class="exp-role">Associate Consultant</span>
+          <span class="exp-company" style="color:var(--green)">Infosys</span>
+        </div>
+        <div class="exp-location">Gurgaon, India</div>
+        <ul class="exp-outcomes">
+          <li>Delivered <span class="metric" style="background:var(--greendim);color:var(--green)">50+ SSRS reports</span> for BP Petroleum's Landon team covering financial, HR, and operational KPIs.</li>
+          <li>Managed SSIS ETL pipelines integrating <strong>Oracle Fusion, Salesforce, and Starburst</strong> — ensuring data accuracy across enterprise analytics.</li>
+          <li>Implemented Power BI RLS for role-based access control across BP's global enterprise data governance framework.</li>
+        </ul>
+      </div>
+      <div class="exp-period">Jan 2022 – Jul 2023</div>
+    </div>
+
+    <div class="exp-card reveal" style="--accent:var(--mid)">
+      <div>
+        <div class="exp-role-line">
+          <span class="exp-role">Associate Analyst</span>
+          <span class="exp-company" style="color:var(--mid)">Adecco Group</span>
+        </div>
+        <div class="exp-location">Gurgaon, India</div>
+        <ul class="exp-outcomes">
+          <li>Built Power BI dashboards for expense, sales, and HR analytics; automated Excel-based reporting workflows with SQL preprocessing.</li>
+        </ul>
+      </div>
+      <div class="exp-period">May 2021 – Dec 2021</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ PROJECTS ══════════ -->
+<section id="projects">
+  <div class="sec-eyebrow reveal"><span class="sec-num">03</span><div class="sec-line"></div></div>
+  <h2 class="sec-title reveal">Featured <em>Projects</em></h2>
+  <p class="sec-sub reveal">Flagship technical builds with clear business mandates and delivered outcomes.</p>
+
+  <div class="proj-grid">
+
+    <div class="proj-card reveal" style="">
+      <style>.proj-card:nth-child(1)::after{background:linear-gradient(90deg,var(--cyan),var(--green));}</style>
+      <div class="proj-ico" style="background:var(--cyandim)">🚀</div>
+      <div class="proj-title">D365 BC → Fabric Lakehouse: Enterprise Data Migration</div>
+      <div class="proj-impact-line" style="color:var(--cyan)">Real-time data availability · zero downtime migration</div>
+      <div class="proj-desc">Designed full incremental migration pipeline using Business Central Web Services API into Microsoft Fabric using Dataflows Gen2 and PySpark Notebooks. Automated orchestration via Fabric Pipelines. Enabled near real-time analytics for previously batch-only ERP data.</div>
+      <div class="proj-tags">
+        <span class="tag tag-c">Microsoft Fabric</span>
+        <span class="tag tag-c">PySpark</span>
+        <span class="tag tag-o">D365 BC</span>
+        <span class="tag tag-o">Dataflows Gen2</span>
+        <span class="tag tag-c">Medallion</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <style>.proj-card:nth-child(2)::after{background:linear-gradient(90deg,var(--amber),var(--orange));}</style>
+      <div class="proj-ico" style="background:var(--amberdim)">🌡️</div>
+      <div class="proj-title">Restaurant IoT Monitoring: From Reactive to Predictive</div>
+      <div class="proj-impact-line" style="color:var(--amber)">Predictive alerts · compliance automation · energy insight</div>
+      <div class="proj-desc">End-to-end IoT pipeline ingesting sensor data from temperature-controlled restaurant equipment into Fabric Real-Time Analytics. Anomaly detection for compressor cycles and temperature thresholds. Power Automate alerts dispatched before failure. Compliance logs auto-archived for regulatory review.</div>
+      <div class="proj-tags">
+        <span class="tag tag-a">IoT Streaming</span>
+        <span class="tag tag-c">Fabric Real-Time</span>
+        <span class="tag tag-o">Anomaly Detection</span>
+        <span class="tag tag-g">Power Automate</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <style>.proj-card:nth-child(3)::after{background:linear-gradient(90deg,var(--orange),var(--amber));}</style>
+      <div class="proj-ico" style="background:var(--orangedim)">🧾</div>
+      <div class="proj-title">ZATCA E-Invoicing Phase 1 &amp; 2 — Full Compliance Delivery</div>
+      <div class="proj-impact-line" style="color:var(--orange)">On-time regulatory delivery · 4-developer team led</div>
+      <div class="proj-desc">Led ZATCA integration with Novasoft on D365 Business Central covering cryptographic signing, QR generation, and ZATCA API handshake for both Phase 1 and Phase 2. Managed UAT cycles, task delegation, and code review across a 4-developer team.</div>
+      <div class="proj-tags">
+        <span class="tag tag-o">ZATCA</span>
+        <span class="tag tag-o">D365 BC</span>
+        <span class="tag tag-a">Team Lead</span>
+        <span class="tag tag-g">Compliance</span>
+        <span class="tag tag-o">KSA Regulation</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <style>.proj-card:nth-child(4)::after{background:linear-gradient(90deg,var(--green),var(--cyan));}</style>
+      <div class="proj-ico" style="background:var(--greendim)">📊</div>
+      <div class="proj-title">Executive Analytics Platform — Salesforce + Fabric</div>
+      <div class="proj-impact-line" style="color:var(--green)">50%+ manual effort eliminated · C-suite ready</div>
+      <div class="proj-desc">Built enterprise-grade executive dashboards consolidating Salesforce CRM and Fabric warehouse data with Advanced DAX. Integrated Copilot Agents for natural language querying. Power Automate workflows triggered daily KPI summaries reducing manual reporting overhead by 50%+.</div>
+      <div class="proj-tags">
+        <span class="tag tag-c">Power BI</span>
+        <span class="tag tag-c">Advanced DAX</span>
+        <span class="tag tag-g">Copilot Agents</span>
+        <span class="tag tag-g">Power Automate</span>
+        <span class="tag tag-o">Salesforce</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ TECH STACK ══════════ -->
+<section id="stack" class="stack-section">
+  <div class="sec-eyebrow reveal"><span class="sec-num">04</span><div class="sec-line"></div></div>
+  <h2 class="sec-title reveal">Technical <em>Stack</em></h2>
+  <p class="sec-sub reveal">Tools I use to build, ship, and scale data solutions end-to-end.</p>
+
+  <div class="stack-grid">
+    <div class="stack-group reveal">
+      <div class="stack-group-label" style="color:var(--cyan)">BI &amp; Analytics</div>
+      <div class="stack-pills">
+        <span class="pill">Power BI</span><span class="pill">Advanced DAX</span>
+        <span class="pill">SSRS</span><span class="pill">Custom Visuals</span><span class="pill">Excel</span>
+      </div>
+    </div>
+    <div class="stack-group reveal">
+      <div class="stack-group-label" style="color:var(--orange)">Data Engineering</div>
+      <div class="stack-pills">
+        <span class="pill">Microsoft Fabric</span><span class="pill">Azure Databricks</span>
+        <span class="pill">Azure Data Factory</span><span class="pill">PySpark</span>
+        <span class="pill">Delta Lake</span><span class="pill">Medallion Architecture</span>
+      </div>
+    </div>
+    <div class="stack-group reveal">
+      <div class="stack-group-label" style="color:var(--amber)">Databases &amp; SQL</div>
+      <div class="stack-pills">
+        <span class="pill">SQL Server</span><span class="pill">T-SQL</span>
+        <span class="pill">Stored Procedures</span><span class="pill">Azure SQL</span><span class="pill">SSIS</span>
+      </div>
+    </div>
+    <div class="stack-group reveal">
+      <div class="stack-group-label" style="color:var(--green)">Cloud &amp; Infrastructure</div>
+      <div class="stack-pills">
+        <span class="pill">Microsoft Azure</span><span class="pill">ADLS Gen2</span>
+        <span class="pill">Fabric Pipelines</span><span class="pill">Azure SQL</span>
+      </div>
+    </div>
+    <div class="stack-group reveal">
+      <div class="stack-group-label" style="color:var(--cyan)">Enterprise ERP</div>
+      <div class="stack-pills">
+        <span class="pill">D365 Business Central</span><span class="pill">Salesforce</span>
+        <span class="pill">Oracle Fusion</span><span class="pill">Starburst</span>
+      </div>
+    </div>
+    <div class="stack-group reveal">
+      <div class="stack-group-label" style="color:var(--orange)">Automation &amp; Security</div>
+      <div class="stack-pills">
+        <span class="pill">Power Automate</span><span class="pill">Copilot Agents</span>
+        <span class="pill">API Integration</span><span class="pill">RBAC</span>
+        <span class="pill">Row-Level Security</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CERTIFICATIONS ══════════ -->
 <section id="certs">
-  <div class="section-header reveal">
-    <span class="section-tag">02</span>
-    <h2 class="section-title">Certifications</h2>
-    <div class="divider-line"></div>
-  </div>
-  <div class="certs-grid">
+  <div class="sec-eyebrow reveal"><span class="sec-num">05</span><div class="sec-line"></div></div>
+  <h2 class="sec-title reveal">Certifications</h2>
+  <div class="certs-grid" style="margin-top:1rem">
     <div class="cert-card reveal">
-      <div class="cert-badge">🏅</div>
+      <div class="cert-icon">🏅</div>
       <div>
         <div class="cert-code">DP-700</div>
         <div class="cert-name">Microsoft Certified: Fabric Data Engineer Associate</div>
       </div>
     </div>
     <div class="cert-card reveal">
-      <div class="cert-badge">🎖️</div>
+      <div class="cert-icon">🎖️</div>
       <div>
         <div class="cert-code">PL-900</div>
         <div class="cert-name">Microsoft Certified: Power Platform Fundamentals</div>
@@ -678,391 +1269,162 @@
   </div>
 </section>
 
-<!-- ─── EXPERIENCE ─── -->
-<section id="experience">
-  <div class="section-header reveal">
-    <span class="section-tag">03</span>
-    <h2 class="section-title">Professional Experience</h2>
-    <div class="divider-line"></div>
-  </div>
-  <div class="timeline">
-
-    <!-- INC Solution -->
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="exp-card">
-        <div class="exp-header">
-          <span class="exp-role">Fabric Data Engineer</span>
-          <span class="exp-period">June 2025 – Present</span>
-        </div>
-        <div class="exp-company">INC Solution Dubai · Riyadh, Saudi Arabia</div>
-        <ul class="exp-bullets">
-          <li>Led enterprise analytics delivery across <span class="highlight">Salesforce</span> and <span class="highlight">Microsoft Fabric</span>, enabling real-time KPI and financial performance tracking for leadership.</li>
-          <li>Created <span class="highlight">10+ Power BI reports</span> using Advanced DAX and custom visuals across multiple departments.</li>
-          <li>Designed cloud-based data warehouses on Azure and Microsoft Fabric using <span class="highlight">Medallion architecture</span> (Bronze/Silver/Gold).</li>
-          <li>Optimized ETL/ELT pipelines using PySpark and Fabric/Azure services; <span class="highlight">reduced data latency by 60%</span>.</li>
-          <li>Enforced RBAC and Row-Level Security across certified datasets, ensuring compliance and secure analytics.</li>
-          <li>Built Power Automate workflows and Copilot Agents; architected executive dashboards that <span class="highlight">reduced manual reporting by 50%+</span>.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- HB Brands -->
-    <div class="timeline-item">
-      <div class="timeline-dot" style="background: var(--orange); box-shadow: 0 0 12px rgba(255,107,53,0.5)"></div>
-      <div class="exp-card">
-        <div class="exp-header">
-          <span class="exp-role">Senior Data Analyst</span>
-          <span class="exp-period">July 2023 – June 2025</span>
-        </div>
-        <div class="exp-company">HB Brands · Riyadh, Saudi Arabia</div>
-        <ul class="exp-bullets">
-          <li>Led pricing strategy and margin optimization analytics supporting commercial decisions across multiple brands.</li>
-          <li><span class="highlight">Reduced food cost from 45% → 28%</span> through pricing, category, and supplier insights (17pp improvement).</li>
-          <li>Designed Microsoft Fabric Lakehouse architecture for scalable analytics across <span class="highlight">100+ restaurant operations</span>.</li>
-          <li>Led end-to-end <span class="highlight">D365 Business Central</span> implementation covering data integration, master data alignment, and KPI design.</li>
-          <li>Processed <span class="highlight">IoT sensor data</span> from restaurant chillers, freezers, and heating machines for temperature and machine health monitoring.</li>
-          <li>Led <span class="highlight">ZATCA e-invoicing Phase 1 & 2</span> and Tamara payment gateway integration; managed a 4-member development team.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Infosys -->
-    <div class="timeline-item">
-      <div class="timeline-dot" style="background: var(--green); box-shadow: 0 0 12px rgba(0,229,160,0.5)"></div>
-      <div class="exp-card">
-        <div class="exp-header">
-          <span class="exp-role">Associate Consultant</span>
-          <span class="exp-period">Jan 2022 – July 2023</span>
-        </div>
-        <div class="exp-company">Infosys · Gurgaon, India</div>
-        <ul class="exp-bullets">
-          <li>Managed end-to-end ETL using <span class="highlight">SSIS and SQL</span> for BP Petroleum, ensuring data accuracy and pipeline reliability.</li>
-          <li>Developed <span class="highlight">50+ SSRS reports</span> tracking financial, HR, and operational metrics for the Landon team.</li>
-          <li>Implemented Row-Level Security (RLS) in Power BI; integrated Oracle Fusion, Salesforce, and Starburst for enterprise-wide analytics.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Adecco -->
-    <div class="timeline-item">
-      <div class="timeline-dot" style="background: var(--text-lo);"></div>
-      <div class="exp-card">
-        <div class="exp-header">
-          <span class="exp-role">Associate Analyst</span>
-          <span class="exp-period">May 2021 – Dec 2021</span>
-        </div>
-        <div class="exp-company">Adecco Group · Gurgaon, India</div>
-        <ul class="exp-bullets">
-          <li>Built Power BI dashboards for expense tracking, sales performance, and HR analytics.</li>
-          <li>Developed SQL scripts to preprocess large datasets; automated Excel-based reporting, reducing manual effort.</li>
-        </ul>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ─── PROJECTS ─── -->
-<section id="projects">
-  <div class="section-header reveal">
-    <span class="section-tag">04</span>
-    <h2 class="section-title">Key Projects</h2>
-    <div class="divider-line"></div>
-  </div>
-  <div class="projects-grid">
-
-    <div class="project-card reveal">
-      <div class="project-icon">🚀</div>
-      <div class="project-title">Enterprise Data Migration: D365 Business Central → Fabric Lakehouse</div>
-      <p class="project-desc">Designed full migration pipeline using Business Central Web Services API for incremental loading into Microsoft Fabric with Dataflows Gen2 and PySpark Notebooks. Automated via Fabric Data Pipelines ensuring real-time data availability.</p>
-      <div class="project-tags">
-        <span class="tag cyan">Microsoft Fabric</span>
-        <span class="tag cyan">PySpark</span>
-        <span class="tag">D365 BC</span>
-        <span class="tag">Dataflows Gen2</span>
-        <span class="tag cyan">ETL Pipeline</span>
-      </div>
-    </div>
-
-    <div class="project-card reveal">
-      <div class="project-icon">🌡️</div>
-      <div class="project-title">IoT Machine Monitoring — Microsoft Fabric</div>
-      <p class="project-desc">Processed IoT sensor data from temperature-controlled restaurant equipment. Built monitoring dashboards for energy, compressor cycles, and anomalies. Designed predictive alert mechanisms to prevent equipment downtime.</p>
-      <div class="project-tags">
-        <span class="tag cyan">IoT</span>
-        <span class="tag cyan">Microsoft Fabric</span>
-        <span class="tag">Power BI</span>
-        <span class="tag">Anomaly Detection</span>
-        <span class="tag">Real-Time</span>
-      </div>
-    </div>
-
-    <div class="project-card reveal">
-      <div class="project-icon">🧾</div>
-      <div class="project-title">ZATCA E-Invoicing Phase 1 & 2 Implementation</div>
-      <p class="project-desc">Led ZATCA integration with Novasoft ensuring full Saudi tax regulatory compliance. Managed a 4-developer team through task assignment, code reviews, and documentation across both phases.</p>
-      <div class="project-tags">
-        <span class="tag">ZATCA</span>
-        <span class="tag">Compliance</span>
-        <span class="tag">D365 BC</span>
-        <span class="tag">Team Lead</span>
-        <span class="tag cyan">KSA Regulation</span>
-      </div>
-    </div>
-
-    <div class="project-card reveal">
-      <div class="project-icon">💳</div>
-      <div class="project-title">Tamara Payment Gateway Integration</div>
-      <p class="project-desc">Integrated Tamara BNPL gateway with D365 Business Central ERP. Led end-to-end UAT testing and provided comprehensive training to finance and sales teams on the new payment workflow.</p>
-      <div class="project-tags">
-        <span class="tag cyan">API Integration</span>
-        <span class="tag">D365 BC</span>
-        <span class="tag">UAT</span>
-        <span class="tag">BNPL</span>
-        <span class="tag">Training</span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ─── TECH STACK ─── -->
-<section id="stack">
-  <div class="section-header reveal">
-    <span class="section-tag">05</span>
-    <h2 class="section-title">Technical Stack</h2>
-    <div class="divider-line"></div>
-  </div>
-
-  <div class="stack-category reveal">
-    <div class="stack-cat-label">BI & Analytics</div>
-    <div class="stack-pills">
-      <span class="pill">Power BI</span>
-      <span class="pill">Advanced DAX</span>
-      <span class="pill">SSRS</span>
-      <span class="pill">Excel</span>
-      <span class="pill">Custom Visuals</span>
-    </div>
-  </div>
-
-  <div class="stack-category reveal">
-    <div class="stack-cat-label">Data Engineering</div>
-    <div class="stack-pills">
-      <span class="pill">Microsoft Fabric</span>
-      <span class="pill">Azure Databricks</span>
-      <span class="pill">Azure Data Factory</span>
-      <span class="pill">PySpark</span>
-      <span class="pill">Delta Lake</span>
-      <span class="pill">Medallion Architecture</span>
-    </div>
-  </div>
-
-  <div class="stack-category reveal">
-    <div class="stack-cat-label">Databases & SQL</div>
-    <div class="stack-pills">
-      <span class="pill">SQL Server</span>
-      <span class="pill">T-SQL</span>
-      <span class="pill">Stored Procedures</span>
-      <span class="pill">Views & Functions</span>
-      <span class="pill">Azure SQL</span>
-    </div>
-  </div>
-
-  <div class="stack-category reveal">
-    <div class="stack-cat-label">Cloud & Infrastructure</div>
-    <div class="stack-pills">
-      <span class="pill">Microsoft Azure</span>
-      <span class="pill">ADLS Gen2</span>
-      <span class="pill">Microsoft Fabric</span>
-      <span class="pill">Azure SQL</span>
-    </div>
-  </div>
-
-  <div class="stack-category reveal">
-    <div class="stack-cat-label">Enterprise ERP</div>
-    <div class="stack-pills">
-      <span class="pill">D365 Business Central</span>
-      <span class="pill">Salesforce</span>
-      <span class="pill">Oracle Fusion</span>
-      <span class="pill">CRM & ERP</span>
-    </div>
-  </div>
-
-  <div class="stack-category reveal">
-    <div class="stack-cat-label">Automation & Security</div>
-    <div class="stack-pills">
-      <span class="pill">Power Automate</span>
-      <span class="pill">Copilot Agents</span>
-      <span class="pill">Fabric Pipelines</span>
-      <span class="pill">SSIS</span>
-      <span class="pill">API Integration</span>
-      <span class="pill">RBAC</span>
-      <span class="pill">Row-Level Security</span>
-    </div>
-  </div>
-
-</section>
-
-<!-- ─── CONTACT ─── -->
+<!-- ══════════ CONTACT ══════════ -->
 <section id="contact" class="contact-section">
-  <div class="contact-inner">
+  <div class="contact-wrap">
     <div class="reveal">
-      <h2 class="contact-headline">Let's build<br><span>something great</span><br>together.</h2>
-      <p class="contact-sub">Open to senior data engineering and analytics roles. Based in Riyadh, Saudi Arabia.</p>
+      <h2 class="contact-hl">Have a data<br>problem to<br><em>solve?</em></h2>
+      <p class="contact-sub">
+        I specialize in turning messy enterprise data into measurable business outcomes.
+        Open to senior data engineering and analytics roles. Based in Riyadh, KSA.
+      </p>
+      <div style="display:flex;gap:0.8rem;margin-top:1.8rem;flex-wrap:wrap">
+        <a class="btn btn-primary" href="mailto:Shahrukhkhanbi.da@gmail.com">✉ Email Me</a>
+        <a class="btn btn-ghost" href="tel:+966511470476">📱 +966 511 470 476</a>
+      </div>
     </div>
     <div class="contact-links reveal">
       <a class="contact-item" href="mailto:Shahrukhkhanbi.da@gmail.com">
-        <div class="contact-item-icon">✉</div>
-        <div>
-          <div class="contact-item-label">Email</div>
-          <div class="contact-item-value">Shahrukhkhanbi.da@gmail.com</div>
-        </div>
+        <div class="contact-ico">✉</div>
+        <div><div class="contact-lbl">Email</div><div class="contact-val">Shahrukhkhanbi.da@gmail.com</div></div>
       </a>
       <a class="contact-item" href="tel:+966511470476">
-        <div class="contact-item-icon">📱</div>
-        <div>
-          <div class="contact-item-label">Phone</div>
-          <div class="contact-item-value">+966 511 470 476</div>
-        </div>
+        <div class="contact-ico">📱</div>
+        <div><div class="contact-lbl">Phone</div><div class="contact-val">+966 511 470 476</div></div>
       </a>
       <a class="contact-item" href="https://linkedin.com" target="_blank">
-        <div class="contact-item-icon">💼</div>
-        <div>
-          <div class="contact-item-label">LinkedIn</div>
-          <div class="contact-item-value">View LinkedIn Profile →</div>
-        </div>
+        <div class="contact-ico">💼</div>
+        <div><div class="contact-lbl">LinkedIn</div><div class="contact-val">View LinkedIn Profile →</div></div>
       </a>
       <div class="contact-item" style="cursor:default">
-        <div class="contact-item-icon">📍</div>
-        <div>
-          <div class="contact-item-label">Location</div>
-          <div class="contact-item-value">Riyadh, Saudi Arabia</div>
-        </div>
+        <div class="contact-ico">📍</div>
+        <div><div class="contact-lbl">Location</div><div class="contact-val">Riyadh, Saudi Arabia</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─── FOOTER ─── -->
-<footer>
-  Built with precision · <span>Shahrukh Khan</span> · Fabric Data Engineer · 2026
-</footer>
+<footer>Engineered with intent · <span>Shahrukh Khan</span> · Fabric Data Engineer · 2026</footer>
 
-<!-- ─── SCRIPTS ─── -->
 <script>
-  /* ── Animated data-flow canvas ── */
-  const canvas = document.getElementById('bg-canvas');
-  const ctx = canvas.getContext('2d');
-  let W, H, particles = [];
-
-  function resize() {
-    W = canvas.width  = window.innerWidth;
-    H = canvas.height = window.innerHeight;
+/* ── Canvas background ── */
+const cv = document.getElementById('bg');
+const cx = cv.getContext('2d');
+let W, H, pts = [];
+function resize() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+resize(); window.addEventListener('resize', () => { resize(); buildPts(); });
+class P {
+  constructor() { this.reset(true); }
+  reset(init) {
+    this.x = Math.random()*W; this.y = init ? Math.random()*H : H+10;
+    this.sp = 0.25+Math.random()*0.5; this.op = 0.03+Math.random()*0.1;
+    this.len = 15+Math.random()*70; this.hor = Math.random()>0.55;
+    this.col = Math.random()>0.5 ? '#00d4ff' : '#ff6b35';
+    this.sz = 0.4+Math.random();
   }
-  resize();
-  window.addEventListener('resize', () => { resize(); init(); });
-
-  class Particle {
-    constructor() { this.reset(true); }
-    reset(initial = false) {
-      this.x = Math.random() * W;
-      this.y = initial ? Math.random() * H : H + 10;
-      this.speed = 0.3 + Math.random() * 0.6;
-      this.size  = 1 + Math.random() * 2;
-      this.opacity = 0.03 + Math.random() * 0.12;
-      this.type  = Math.random() > 0.6 ? 'h' : 'v';
-      this.len   = 20 + Math.random() * 80;
-      this.color = Math.random() > 0.6 ? '#00d4ff' : '#ff6b35';
-      this.drift = (Math.random() - 0.5) * 0.2;
-    }
-    update() {
-      if (this.type === 'v') this.y -= this.speed;
-      else this.x += this.speed;
-      if (this.y < -this.len || this.x > W + this.len) this.reset();
-    }
-    draw() {
-      ctx.beginPath();
-      ctx.strokeStyle = this.color;
-      ctx.globalAlpha = this.opacity;
-      ctx.lineWidth   = this.size * 0.5;
-      if (this.type === 'v') {
-        ctx.moveTo(this.x, this.y);
-        ctx.lineTo(this.x, this.y + this.len);
-      } else {
-        ctx.moveTo(this.x, this.y);
-        ctx.lineTo(this.x + this.len, this.y);
-      }
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-    }
+  tick() {
+    if (this.hor) this.x += this.sp; else this.y -= this.sp;
+    if (this.y < -this.len || this.x > W+this.len) this.reset();
   }
-
-  /* Dots at grid intersections */
-  class Dot {
-    constructor() {
-      this.gx = Math.floor(Math.random() * 30);
-      this.gy = Math.floor(Math.random() * 20);
-      this.pulse = Math.random() * Math.PI * 2;
-    }
-    draw() {
-      const x = (this.gx / 29) * W;
-      const y = (this.gy / 19) * H;
-      this.pulse += 0.02;
-      const a = 0.04 + Math.sin(this.pulse) * 0.04;
-      ctx.beginPath();
-      ctx.arc(x, y, 1.5, 0, Math.PI*2);
-      ctx.fillStyle = '#00d4ff';
-      ctx.globalAlpha = a;
-      ctx.fill();
-      ctx.globalAlpha = 1;
-    }
+  draw() {
+    cx.beginPath(); cx.strokeStyle = this.col;
+    cx.globalAlpha = this.op; cx.lineWidth = this.sz;
+    if (this.hor) { cx.moveTo(this.x,this.y); cx.lineTo(this.x+this.len,this.y); }
+    else           { cx.moveTo(this.x,this.y); cx.lineTo(this.x,this.y+this.len); }
+    cx.stroke(); cx.globalAlpha = 1;
   }
-
-  function init() {
-    particles = [];
-    for (let i = 0; i < 60; i++) particles.push(new Particle());
-    for (let i = 0; i < 80; i++) particles.push(new Dot());
+}
+class D {
+  constructor() { this.gx=Math.floor(Math.random()*28); this.gy=Math.floor(Math.random()*18); this.ph=Math.random()*Math.PI*2; }
+  draw() {
+    this.ph += 0.018;
+    const a = 0.035+Math.sin(this.ph)*0.035;
+    cx.beginPath(); cx.arc((this.gx/27)*W,(this.gy/17)*H,1.2,0,Math.PI*2);
+    cx.fillStyle='#00d4ff'; cx.globalAlpha=a; cx.fill(); cx.globalAlpha=1;
   }
-  init();
+}
+function buildPts() {
+  pts = [];
+  for(let i=0;i<55;i++) pts.push(new P());
+  for(let i=0;i<70;i++) pts.push(new D());
+}
+buildPts();
+(function loop() {
+  cx.clearRect(0,0,W,H);
+  pts.forEach(p=>{ p.tick&&p.tick(); p.draw(); });
+  requestAnimationFrame(loop);
+})();
 
-  (function loop() {
-    ctx.clearRect(0, 0, W, H);
-    particles.forEach(p => { p.update && p.update(); p.draw(); });
-    requestAnimationFrame(loop);
-  })();
+/* ── Mouse glow ── */
+const glow = document.getElementById('glow');
+document.addEventListener('mousemove', e => {
+  glow.style.left=(e.clientX-300)+'px'; glow.style.top=(e.clientY-300)+'px';
+});
 
-  /* ── Mouse glow ── */
-  const glow = document.getElementById('glow');
-  document.addEventListener('mousemove', e => {
-    glow.style.left = (e.clientX - 250) + 'px';
-    glow.style.top  = (e.clientY - 250) + 'px';
+/* ── Scroll reveal ── */
+const obs = new IntersectionObserver(es => {
+  es.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal,.reveal-l').forEach(el=>obs.observe(el));
+
+/* ── Counter animation ── */
+function animCount(el) {
+  const target = +el.dataset.count;
+  const suffix = el.dataset.suffix || '';
+  let start = 0;
+  const dur = 1400;
+  const step = timestamp => {
+    if (!start) start = timestamp;
+    const prog = Math.min((timestamp-start)/dur, 1);
+    const ease = 1-Math.pow(1-prog,3);
+    el.textContent = Math.floor(ease*target) + suffix;
+    if (prog < 1) requestAnimationFrame(step);
+    else el.textContent = target + suffix;
+  };
+  requestAnimationFrame(step);
+}
+const kpiObs = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('[data-count]').forEach(animCount);
+      kpiObs.unobserve(e.target);
+    }
   });
+}, { threshold: 0.3 });
+document.querySelectorAll('.hero-dashboard').forEach(el=>kpiObs.observe(el));
 
-  /* ── Scroll reveal ── */
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        if (e.target.classList.contains('timeline-item')) {
-          e.target.classList.add('visible');
-        }
-      }
-    });
-  }, { threshold: 0.12 });
+/* ── Case accordion ── */
+function toggleCase(el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.case-item').forEach(c => c.classList.remove('open'));
+  if (!isOpen) el.classList.add('open');
+}
 
-  document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+/* ── Add left-border accent per exp card ── */
+document.querySelectorAll('.exp-card').forEach(card => {
+  const accent = getComputedStyle(card).getPropertyValue('--accent').trim();
+  const bar = document.createElement('div');
+  bar.style.cssText = `position:absolute;left:0;top:0;bottom:0;width:3px;background:${accent};border-radius:3px 0 0 3px;`;
+  card.appendChild(bar);
+});
 
-  /* ── Staggered skill cards ── */
-  const skillCards = document.querySelectorAll('.skill-card');
-  const skillObs = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 60);
-      }
-    });
-  }, { threshold: 0.1 });
-  skillCards.forEach(c => { c.classList.add('reveal'); skillObs.observe(c); });
+/* ── proj-card gradient fix ── */
+document.querySelectorAll('.proj-card').forEach((card,i) => {
+  const grads = [
+    'linear-gradient(90deg,var(--cyan),var(--green))',
+    'linear-gradient(90deg,var(--amber),var(--orange))',
+    'linear-gradient(90deg,var(--orange),var(--amber))',
+    'linear-gradient(90deg,var(--green),var(--cyan))'
+  ];
+  card.style.setProperty('--proj-grad', grads[i%4]);
+});
+document.querySelectorAll('.proj-card').forEach((card,i) => {
+  const grads = ['linear-gradient(90deg,var(--cyan),var(--green))','linear-gradient(90deg,var(--amber),var(--orange))','linear-gradient(90deg,var(--orange),var(--amber))','linear-gradient(90deg,var(--green),var(--cyan))'];
+  card.style.cssText += `--grad:${grads[i%4]}`;
+  const pseudo = document.createElement('style');
+  pseudo.textContent=`.proj-card:nth-child(${i+1})::after{background:${grads[i%4]};}`;
+  document.head.appendChild(pseudo);
+});
 </script>
 </body>
 </html>
